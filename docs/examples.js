@@ -41,9 +41,8 @@ function example(name) {
     <label class="fl-check fl-between">Product updates<input class="fl-switch" type="checkbox" role="switch"></label>`]
   ])}`;
 }
-function runExample(name) {
-  const el = id => document.getElementById(id);
-  if(name==='overview'){
+const basicScreens = {
+  overview: function overviewScreen({el}){
     const draw = () => {
       const amounts = el('period').selectedIndex ? [250,415,360,470,170,510,630] : [450,270,610,530,440,815,740];
       const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
@@ -55,8 +54,8 @@ function runExample(name) {
     };
     el('period').onchange=draw;
     draw();
-  }
-  if(name==='projects'){
+  },
+  projects: function projectsScreen({el}){
     const data = [['Type studies','Active'],['Mobile checkout','In review'],['Spring collection','Active']];
     const render = () => {
       const rows = data.filter(([title,s])=>title.toLowerCase().includes(el('term').value.trim().toLowerCase()) && (!el('status').selectedIndex || s===el('status').value));
@@ -73,8 +72,8 @@ function runExample(name) {
       render(); el('create').close(); e.target.reset(); notify('Project added to this demo');
     };
     render();
-  }
-  if(name==='checkout'){
+  },
+  checkout: function checkoutScreen({el, screen}){
     const update = () => {
       const quantity = Number(el('quantity').value);
       const shipping = Number(document.querySelector('[name="ship"]:checked').value);
@@ -82,11 +81,11 @@ function runExample(name) {
       el('total').textContent=total;
       el('summary').textContent=`${quantity} × $28.00 + ${cash(shipping)} delivery = ${total}`;
     };
-    document.querySelector('.screen').onchange=update;
+    screen.onchange=update;
     el('order').onclick=()=>{ el('confirm').close(); notify('Demo complete. No charge was made.'); };
     update();
-  }
-  if(name==='account'){
+  },
+  account: function accountScreen({el}){
     const form=el('profile');
     const clear = () => {
       form.querySelectorAll('input').forEach(input=>{input.removeAttribute('aria-invalid');input.removeAttribute('aria-describedby');});
@@ -104,4 +103,4 @@ function runExample(name) {
       } else notify('Profile updated in this demo');
     };
   }
-}
+};

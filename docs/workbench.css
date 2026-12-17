@@ -1,0 +1,74 @@
+/* Live product stages */
+.detail{padding-top:36px}
+.detail h1{font-size:clamp(2rem,4vw,3.6rem)}
+.detail p{font-size:18px;margin:12px 0 22px}
+.toolbar{margin-bottom:15px}
+.source{padding:20px 0;border-block:1px solid var(--fl-border)}
+.source summary{font-size:18px;font-weight:600}
+.source .code{margin-top:20px}
+
+.workbench-head{padding:22px 0 26px}
+.workbench-head .back{margin:0;padding-block:10px}
+.titlebar{margin-top:12px;gap:16px}
+.titlebar>div{min-width:0;max-width:100%}
+.titlebar p{margin:8px 0 0;max-width:62ch;line-height:1.4}
+.project-picker,.style-strip button,.export-actions,.source-bar{display:flex;align-items:center}
+.project-picker{position:relative;gap:12px;width:fit-content;max-width:100%;border-radius:8px}
+.project-picker h1{font-size:clamp(1.8rem,3.5vw,3.15rem);letter-spacing:-.06em;line-height:1.12}
+.project-picker svg{color:var(--fl-muted)}
+.project-picker select{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px}
+.project-picker:hover svg{color:var(--fl-ink)}
+.project-picker:focus-within{outline:3px solid var(--fl-focus);outline-offset:4px}
+.project-name{margin-left:6px;border-left:1px solid var(--fl-border);padding:6px 0 6px 18px;font-size:17px}
+.export-actions{gap:10px}
+.export-error:not(:empty){margin-top:12px;color:var(--fl-danger)}
+.style-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.fl .style-strip button{
+  padding:10px 12px;gap:12px;border-radius:14px;border:1px solid var(--fl-border);
+  background:transparent;font-size:14px;text-align:left;letter-spacing:-.02em;
+  color:var(--fl-muted);line-height:1.24;min-width:0;
+}
+.fl .style-strip button:hover{color:var(--fl-ink);background:var(--fl-wash)}
+.fl .style-strip [aria-pressed=true]{color:var(--fl-ink);border-color:var(--fl-ink);background:var(--fl-panel);box-shadow:inset 0 0 0 .5px var(--fl-ink)}
+.style-strip span{display:grid;place-items:center;flex:none;width:38px;aspect-ratio:1;line-height:1;border-radius:9px;font-size:18px;letter-spacing:-.055em;font-weight:600}
+.style-strip [data-look=editorial] span{font-style:italic;font-weight:400;font-size:22px;border-radius:3px}
+.style-strip [data-look=swiss-grid] span{text-transform:uppercase;border-top:4px solid #d32913;border-radius:0;font-weight:900}
+.style-strip [data-look=dark-glass] span{background:linear-gradient(130deg,#226868,#303653,#594883)!important;border:1px solid #ffffff30}
+.style-strip [data-look=soft-color] span{border-radius:50%}
+.style-strip [data-look=neo-brutalist] span{box-shadow:2px 2px #e4ba2e;border:2px solid #191817;border-radius:5px;font-weight:900}
+.fl .toolbar [aria-pressed=true]{background:var(--fl-layer);color:var(--fl-ink);border-color:var(--fl-edge)}
+.fl .toolbar [aria-pressed=false]{background:transparent;color:var(--fl-muted);border-color:transparent}
+.toolbar .fl-row{gap:4px}
+#labnotes h2{font-size:19px;letter-spacing:-.035em}
+.source-bar{justify-content:space-between;gap:14px;margin-block:12px}
+#full-code{resize:vertical;display:block;padding:20px;color:#efeef7;background:#17181c;border:1px solid #34353a;width:100%;font:13px/1.55 ui-monospace,monospace;border-radius:15px}
+@media(max-width:1110px){
+  .fl .style-strip button{gap:7px;font-size:13px;padding:8px}
+  .style-strip span{width:32px;font-size:16px}
+}
+@media(max-width:960px){
+  .style-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .workbench-head{padding:12px 0 18px}
+  .titlebar p{font-size:15px}
+  .fl .export-actions .fl-btn{font-size:13px;padding-inline:15px}
+}
+@media(max-width:630px){
+  .titlebar{margin-top:8px}
+  .project-picker{gap:8px}
+  .project-name{font-size:14px;padding-left:10px;margin-left:2px}
+  .export-actions{width:100%;gap:8px}
+  .fl .export-actions button.fl-btn{flex:1 0 auto;gap:6px;padding-inline:8px}
+  .fl .style-strip button{flex-direction:column;justify-content:center;gap:6px;text-align:center;font-size:12px}
+  .style-strip{margin-bottom:12px}
+  .style-strip span{width:30px}
+  .toolbar{gap:4px;margin-bottom:12px}
+  .fl .toolbar .fl-btn{padding:8px 11px;font-size:13px;gap:4px}
+  .workbench-head .fl-row{gap:8px}
+  .titlebar p{margin:7px 0 4px}
+}
+@media(max-width:370px){
+  .toolbar svg,.export-actions svg{display:none}
+  .fl .style-strip button{padding:6px 2px;font-size:11.5px}
+  .project-name{font-size:13px}
+  .project-picker h1{font-size:1.6rem}
+}

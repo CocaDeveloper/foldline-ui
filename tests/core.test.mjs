@@ -55,7 +55,7 @@ test('index assets exist and all browser scripts parse',()=>{
   for(const file of ['400','700'])assert.ok(existsSync('docs/assets/inter-'+file+'.woff'));
 });
 test('build reproduces the committed CSS and browser tokens',()=>{
-  const outputs=['docs/foldline.css','docs/tokens.js'];
+  const outputs=['docs/foldline.css','docs/tokens.js','docs/assets/export-kit.js'];
   const before=outputs.map(read);
   execFileSync(process.execPath,['scripts/build.mjs']);
   assert.deepEqual(outputs.map(read),before);
@@ -81,4 +81,30 @@ test('gallery links, illustrations and six style presets are self-contained',()=
     assert.match(ink,/^#[a-f0-9]{6}$/i);
     assert.ok(ratio(action,on)>=4.5,name);
   }
+});
+
+test('90 standalone HTML designs include only the selected markup, local resources and valid JavaScript',()=>{
+  const scope={window:ctx.window,Icons:ctx.Icons,document:{addEventListener(){}}};
+  for(const name of ['catalog','examples','objects','showcase','studio','styles','assets/export-kit','export']){
+    runInNewContext(read('docs/'+name+'.js'),scope);
+  }
+  runInNewContext(app.slice(0, app.indexOf('async function copy')).replace("const main = $('#main');",''),scope);
+  const {keys,stylesList,standalone,initializers,preferred}=runInNewContext('({keys,stylesList,standalone,initializers,preferred})',scope);
+  const docs=new Set();
+  for(const id of keys){
+    assert.ok(stylesList.some(s=>s.slug===preferred[id]));
+    for(const style of stylesList){
+      const html=standalone(id,style,scope.window.FoldlineExportKit);
+      assert.ok(html.startsWith('<!doctype html>')&&html.endsWith('</html>\n'));
+      assert.ok(html.includes('data-recipe="'+style.slug+'"'));
+      assert.ok(html.includes('demo-'+id));
+      assert.doesNotMatch(html.replace(/base64,[^"]+/g,""),/src="(?!data:)|<link |@import |url\((?!#)|localStorage|undefined|NaN/);
+      if(['showroom','film','realm','trail'].includes(id))assert.match(html,/src="data:image\/webp;base64,/);
+      const js=html.split('<script>')[1].split('</script>')[0];
+      assert.ok(js.includes(initializers[id].name));
+      new Script(js,{filename:id+'-'+style.slug+'.html'});
+      docs.add(html);
+    }
+  }
+  assert.equal(docs.size,90);
 });

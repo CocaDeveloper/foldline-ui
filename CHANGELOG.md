@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- Added six live design styles to every example and connected all fifteen examples to the Style lab. The selected style follows the project menu and Next link.
+- Added shareable design URLs and preserved interactions while changing styles.
+- Added full-document copy, code inspection and HTML download. Files include local styles, the selected behavior and embedded artwork with the default demo data.
+- Added tests for all 90 combinations, offline rendering, interaction, clipboard content and download parity.
+
 ## 1.1.0
 
 - Replaced the introductory illustration on the homepage with a dark-first visual gallery. Light mode remains available.

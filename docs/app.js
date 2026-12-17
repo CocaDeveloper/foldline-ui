@@ -76,9 +76,6 @@ function components(id){
   return intro('Components','Browse '+catalog.length+' reusable pieces. Open a component to interact with it, inspect its markup and check its behavior.')+
     buttons(['All',...new Set(catalog.map(c=>c.group))],'All','filter')+`<div id="tiles" class="pad">${grid(catalog)}</div>`;
 }
-function examples(id){
-  return Object.hasOwn(productIndex,id)?studio(id):gallery();
-}
 function ratio(a,b){
   const luminance=hex=>hex.slice(1).match(/../g).reduce((sum,part,i)=>{
     const v=parseInt(part,16)/255;
@@ -152,15 +149,21 @@ function guides(){
     section('Research notes',`<p>Read the design decisions behind type, color, structure, forms, motion and interaction.</p><a class="textlink" href="${repoURL}/blob/main/guide/research.md">Read the annotated sources ${glyph('ArrowUpRight')}</a>`);
 }
 function render(){
-  const [route,id]=location.hash.slice(1).split('/');
+  const [route,id,style]=location.hash.slice(1).split('/');
   const active=Object.hasOwn(routes,route)?route:'home';
   document.title=(active==='examples'&&Object.hasOwn(productIndex,id)?productIndex[id][0]+' · ':routes[active]?routes[active]+' · ':'')+'Foldline UI — CocaDeveloper';
   header(active);
   main.className='wrap';
-  main.innerHTML=({home,components,examples,styles:styleLab,foundations,studies:studiesPage,guide:guides})[active](id);
+  const isLab=active==='styles';
+  const studioOpen=isLab||(active==='examples'&&Object.hasOwn(productIndex,id));
+  if(studioOpen){
+    const selected=Object.hasOwn(productIndex,id)?id:'trail';
+    main.innerHTML=studio(selected,isLab);
+    setupStudio(selected,style,active);
+    return;
+  }
+  main.innerHTML=({home,components,examples:gallery,foundations,studies:studiesPage,guide:guides})[active](id);
   if(active==='foundations')setupLab();
-  if(active==='examples'&&Object.hasOwn(productIndex,id)) startStudio(id);
-  if(active==='styles') setupStyles();
   if(id==='button'&&active==='components')$('.stage button').onclick=()=>notify('New project selected');
   if(id==='button-group'&&active==='components')$('.stage').onclick=e=>{if(e.target.closest('button'))notify(e.target.textContent.trim()+' selected');};
   if(id==='validation'&&active==='components')$('.stage input').oninput=e=>{
@@ -216,7 +219,7 @@ document.addEventListener('click',e=>{
     document.querySelectorAll('[data-resize]').forEach(item=>item.setAttribute('aria-pressed',String(item===b)));
     $('.frame').classList.toggle('mobile',b.dataset.resize==='mobile');
   }
-  if(b.hasAttribute('data-reset')){render();$('[data-reset]').focus();notify('Example reset');}
+
 });
 document.addEventListener('change',e=>{
   if(e.target.hasAttribute('data-check')){

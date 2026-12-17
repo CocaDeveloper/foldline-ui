@@ -43,7 +43,7 @@ const {pathToFileURL}=require('node:url');
     await go('styles');
     for(const choice of await page.locator('[data-look]').all()){
       await choice.click();
-      assert.equal(await choice.innerText(),await page.locator('#labnotes h2').innerText());
+      assert.equal(await choice.getAttribute('aria-label'),await page.locator('#labnotes h2').innerText());
       assert.equal(await page.locator('#labstage h2').innerText().then(t=>t.toLowerCase()),'the dolomites');
     }
     await go('examples/kitchen');
@@ -128,5 +128,6 @@ const {pathToFileURL}=require('node:url');
     await page.getByRole('heading',{level:1,name:'Switch'}).waitFor();
     assert.deepEqual(errors,[]);
     console.log('Passed four widths, all catalog routes and interaction checks.');
+    await require('./exports.cjs')(browser,products);
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

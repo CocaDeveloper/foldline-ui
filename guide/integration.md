@@ -57,3 +57,11 @@ Override coupled roles together. Check both themes after an override. The galler
 ## Working with frameworks
 
 Render the native elements through your framework and translate class to className where needed. Keep one owner for each state. If a framework controls tab selection, implement the keyboard contract in that component and omit the data-fl-tabs hook. The library provides HTML, CSS and browser JavaScript. It does not ship a React, SwiftUI or Compose adapter.
+
+## Standalone designs
+
+A design URL ends with `#examples/{project}/{style}` or `#styles/{project}/{style}`. Existing project URLs keep working. If a style is omitted, the project opens with its suggested direction. The gallery theme and the project style are independent. Available style identifiers are `quiet-minimal`, `editorial`, `swiss-grid`, `dark-glass`, `soft-color` and `neo-brutalist`.
+
+The exported file is an entire HTML document. Place it in its own file. Each export uses a clean call to the layout function and the selected initializer. This keeps user-entered names, emails and other session data out of the source. Narrow view is a preview tool. Exported screens always adapt to the available width. The examples simulate their workflows entirely in the browser.
+
+The export kit is a generated local script so the source folder can also run from a file URL. Rebuild with `npm run build` after changing anything bundled by `scripts/build.mjs`. The output uses system fonts and inline drawings. Photographic screens embed only their own WebP image. Preserve the icon notices in copied source. To integrate a design into another application, move the styles to your stylesheet and replace the demo behavior with your own handlers. Adapt inline script and style elements if the destination enforces a strict content security policy.

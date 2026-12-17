@@ -30,3 +30,7 @@ Record the commit, browser, theme, width, zoom, input method and expected task. 
 ## Decision record
 
 Write down the observed difficulty, proposed change, possible regression, evidence, unresolved risks and a rollback path. For a change to the primary action, compare task completion, mistakes and recovery time. Do not convert an improvement in appearance into a conversion claim.
+
+## Export checks
+
+The browser tests start a loopback-only test server on port 4179. In an isolated Chromium context they exercise Copy full code for each example and style. Each resulting document opens in a second offline context. The checks compare the live and exported typography and colors, inspect images, test 320 px and 1440 px for horizontal overflow and exercise one task per design. One representative downloaded file is compared byte for byte with the displayed and copied source. Check mobile clipboard restrictions and manual text selection on a physical device before depending on a specific browser.

@@ -52,31 +52,17 @@ function layout(id){
     default:return example(id);
   }
 }
-function studio(id){
-  const [title,category,style,desc,note]=productIndex[id];
-  const old=Object.hasOwn(screens,id);
-  const content=layout(id);
-  const next=keys[(keys.indexOf(id)+1)%keys.length];
-  return `<div class="detail">
-  <a href="#examples" class="back">${glyph('ArrowLeft',16)} All examples</a>
-  <div class="fl-row fl-between"><h1>${title}</h1>${saveBtn(id)}</div><p>${desc}</p></div>
-  <div class="fl-row fl-between toolbar"><div class="fl-row">
-  <button class="fl-btn fl-compact fl-secondary" data-resize="wide" aria-pressed="true">${glyph('Laptop',16)} Wide</button>
-  <button class="fl-btn fl-compact fl-secondary" data-resize="mobile" aria-pressed="false">${glyph('Smartphone',16)} Narrow</button></div>
-  <button class="fl-btn fl-compact fl-quiet" data-reset>${glyph('RotateCcw',15)} Reset</button></div>
-  <div class="frame f-${id}"><div class="screen fl-stack demo-${id}">${content}</div></div>
-  <div class="note split"><div><h3>${style} · ${category}</h3><p>${note}</p></div><div><h3>About this demo</h3><p>Fictional data. Actions reset when you leave the example. No payments, bookings or messages are sent.</p></div></div>
-  <details class="source"><summary>View code</summary><p>These are the starting elements. Use the project source for the matching wrapper, styles, images and behavior.</p>
-  ${codeBlock(content,'Layout HTML')}<div class="fl-row note"><a class="textlink" href="${repoURL}/blob/main/docs/${old?'examples':'studio'}.js">Interaction code ${glyph('ArrowUpRight')}</a><a class="textlink" href="${repoURL}/tree/main/docs">All source files ${glyph('ArrowUpRight')}</a></div></details>
-  <div class="fl-row fl-between note">${link('styles','Explore styles')}${link('examples/'+next,'Next · '+productIndex[next][0])}</div>`;
-}
-function startStudio(id){
-  const el=s=>document.getElementById(s), screen=$('.screen'), action=el('proceed'),out=el('outcome');
+// The live preview and exported page call the same initializer.
+function mountScreen(id, initialize){
+  const el=s=>document.getElementById(s), screen=document.querySelector('.screen');
+  const action=el('proceed'), out=el('outcome');
   const draw=html=>el('drawing').innerHTML=html;
   const display=msg=>out.textContent=msg;
   const bind=update=>{screen.oninput=()=>{if(out)display('');update();};update();};
-  if(Object.hasOwn(screens,id))return runExample(id);
-  if(id==='kiosk'||id==='showroom'){
+  initialize({id,el,screen,action,out,draw,display,bind});
+}
+const studioScreens = {
+  kiosk: function kioskScreen({id, el, screen, action, display}){
     const buttons=[...screen.querySelectorAll('[data-material]')],chosen=new Set();
     const refresh=()=>{
       buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(chosen.has(i))));
@@ -91,16 +77,16 @@ function startStudio(id){
       display('');refresh();
     });
     action.onclick=()=>{display('Sample list · '+el('comparison').textContent);if(id==='kiosk'){chosen.clear();refresh();}};
-  }
-  if(id==='kitchen'){
+  },
+  kitchen: function kitchenScreen({el, action, draw, display, bind}){
     bind(()=>{
       const count=Number(el('count').value);
       draw(cabinets(count,['#cfaa7f','#916042','#949e86','#ede9df'][el('finish').selectedIndex]));
       el('measure').textContent=`${count} × 24 in · ${count*24} in total`;
     });
     action.onclick=()=>display('Saved in this demo · '+el('finish').value+' · '+el('measure').textContent);
-  }
-  if(id==='cutting'){
+  },
+  cutting: function cuttingScreen({el, draw, bind}){
     let turned=false;
     const plan=()=>{
       const w=Number(el('pw').value),h=Number(el('ph').value);
@@ -109,8 +95,8 @@ function startStudio(id){
       el('measure').textContent=`${w} × ${h} in · ${turned?'Rotated':'Original'} · ${n} panels · ${(100*n*a*b/4608).toFixed(1)}% used`;
     };
     bind(plan);el('turn').onclick=()=>{turned=!turned;plan();};
-  }
-  if(id==='print'){
+  },
+  print: function printScreen({el, action, draw, display, bind}){
     let amount=0;
     bind(()=>{
       draw(vessel(['#bb5534','#536247','#38363e','#debc99'][el('color').selectedIndex]));
@@ -119,16 +105,16 @@ function startStudio(id){
       display(amount?'Bag total · '+cash(amount):'');
     });
     action.onclick=()=>{amount+=[24,32,46][el('height').selectedIndex];display('Added · Bag total '+cash(amount));};
-  }
-  if(id==='trail'){
+  },
+  trail: function trailScreen({el, action, display, bind}){
     bind(()=>action.textContent='Reserve · '+cash(86*Number(el('people').value)));
     action.onclick=()=>display('Demo reservation · '+el('date').value+' · Group of '+el('people').value);
-  }
-  if(id==='service'){
+  },
+  service: function serviceScreen({el, action, display, bind}){
     bind(()=>el('visit').textContent=el('trade').value+' · June 10 at '+el('slot').value);
     action.onclick=()=>display('Demo visit confirmed · '+el('visit').textContent);
-  }
-  if(id==='realm'||id==='film'){
+  },
+  realm: function realmScreen({id, el, screen, action, display}){
     const film=id==='film', source=film?storyChapters:quests,buttons=[...screen.querySelectorAll('[data-chapter]')];
     let current=0;
     const marked=new Set();
@@ -141,17 +127,23 @@ function startStudio(id){
     };
     buttons.forEach((b,i)=>b.onclick=()=>{current=i;refresh();});
     action.onclick=()=>{if(marked.has(current))marked.delete(current);else{if(!film)marked.clear();marked.add(current);}refresh();};refresh();
-  }
-  if(id==='estimate'){
+  },
+  estimate: function estimateScreen({el, screen, action, display, bind}){
     bind(()=>{
       const total=[...screen.querySelectorAll('input:checked')].reduce((a,c)=>a+Number(c.value),0);
       el('estimate').innerHTML=`<div class="pair">Total <b>${cash(total)}</b></div><div class="pair">50% deposit <b>${cash(total/2)}</b></div>`;
       action.disabled=!total;
     });
     action.onclick=()=>display('Demo review · '+screen.querySelectorAll('input:checked').length+' items · Remaining after deposit '+el('estimate').lastElementChild.lastElementChild.textContent);
-  }
-  if(id==='server')bind(()=>{
+  },
+  server: function serverScreen({el, bind}){
+    bind(()=>{
     el('health').innerHTML=serviceData.filter(row=>!el('incidents').checked||row[1]==='Degraded').map(([name,state,ms,i])=>
       `<details class="fl-details"><summary><span>${name}</span><span class="fl-badge ${i===2?'fl-warning':'fl-success'}">${state}</span>${spark(i)}${ms}</summary><p>${i===2?'Delayed writes. Replicas are catching up. Next update at 14:45 UTC.':'No incidents in this time window.'}</p></details>`).join('');
   });
+  }
+};
+const initializers = {...basicScreens,...studioScreens,showroom:studioScreens.kiosk,film:studioScreens.realm};
+function startStudio(id){
+  mountScreen(id,initializers[id]);
 }

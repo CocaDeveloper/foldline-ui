@@ -28,7 +28,7 @@ function chart(data,mini=false){
   const path=data.map((v,i)=>i?`C${X(i)-40} ${Y(data[i-1])} ${X(i)-40} ${Y(v)} ${X(i)} ${Y(v)}`:`M0 ${Y(v)}`).join(' ');
   const id=mini?'sampleFill':'chartFill',peak=data.indexOf(Math.max(...data));
   return `<svg viewBox="-7 0 494 182" aria-hidden="true" class="curve">
-    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8872ff" stop-opacity=".38"/><stop offset="1" stop-color="#8872ff" stop-opacity=".01"/></linearGradient></defs>
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--curve,#8872ff)" stop-opacity=".38"/><stop offset="1" stop-color="var(--curve,#8872ff)" stop-opacity=".01"/></linearGradient></defs>
     ${[25,75,125,175].map(y=>`<path d="M0 ${y}H480" stroke="currentColor" opacity=".12" stroke-dasharray="4 4"/>`).join('')}
     <path d="${path} V175H0Z" fill="url(#${id})"/><path d="${path}" fill="none" stroke="var(--curve,#7253ec)" stroke-width="4.5" stroke-linecap="round"/>
     <circle cx="${X(peak)}" cy="${Y(data[peak])}" r="8" stroke="var(--curve,#7253ec)" stroke-width="4" fill="white"/></svg>`;
