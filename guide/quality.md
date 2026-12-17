@@ -1,0 +1,32 @@
+# Review and release checklist
+
+## Run a repeatable review
+
+Record the commit, browser, theme, width, zoom, input method and expected task. Capture the same state before and after the change. Use synthetic information. Keep user data out of public screenshots and issues.
+
+| Scenario | Steps | Expected result |
+| --- | --- | --- |
+| Find a component | Open search, type “tabs”, press Enter | The component page loads and search closes |
+| Move through tabs | Use Left, Right, Home, End and Tab | One selected tab, one panel, visible focus |
+| Check the project board | Filter, enter a query with no results, create a project | Empty state then new row, filters reset |
+| Check order review | Choose two books and express delivery | Total is $68.00, cancel returns to review |
+| Correct an error | Submit a blank display name, then correct it | The field receives focus and the error clears |
+| Check a chart | Change the period and open daily revenue | Daily rows and displayed total agree |
+| Check both themes | Inspect the same control on canvas, panel and wash | Action, focus and error remain distinct |
+| Reduce motion | Enable reduced motion and open tabs and spinners | Meaning remains without movement |
+| Narrow layout | Test 320, 390, 768 and 1440 CSS pixels | No page-level horizontal scroll |
+| Keyboard only | Open a dialog, move through it, then Escape | No background focus while modal, focus returns on close |
+
+## Review beyond automation
+
+- Inspect text at 200% zoom and reflow at a 320 CSS pixel equivalent width. Increase default font size separately.
+- Inspect names, roles, values, focus order, form recovery and status announcements using a screen reader. Try VoiceOver with Safari and NVDA with Firefox.
+- Check color contrast at the actual foreground/background boundary. Normal text needs 4.5 to 1 at AA, large text 3 to 1. Check essential control boundaries and state indicators against adjacent surfaces. Never round up to pass.
+- The system’s preferred control height is 44 CSS pixels. WCAG 2.2 target-size minimum has a 24 CSS pixel rule and exceptions. Test hit regions and spacing rather than using visible icon size as a proxy.
+- For sample UI that intentionally shows a poor choice, provide a readable explanation and a corrected example.
+
+[WCAG quick reference](https://www.w3.org/WAI/WCAG22/quickref/) · [Contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [Target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum) · [Focus visibility](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum)
+
+## Decision record
+
+Write down the observed difficulty, proposed change, possible regression, evidence, unresolved risks and a rollback path. For a change to the primary action, compare task completion, mistakes and recovery time. Do not convert an improvement in appearance into a conversion claim.

@@ -1,0 +1,79 @@
+/* Use .fl on a boundary, or use individual fl-* classes directly. */
+.fl { font:400 var(--fl-body-size)/var(--fl-body-height) Inter, system-ui, sans-serif; color:var(--fl-ink); }
+.fl *, .fl, [class^="fl-"] { box-sizing:border-box; }
+.fl :where(input,textarea,button,select), .fl-btn, .fl-input { font:inherit; color:inherit; }
+.fl :where(button,summary,select), .fl-btn { cursor:pointer; }
+.fl :focus-visible, [class^="fl-"]:focus-visible { outline:3px solid var(--fl-focus); outline-offset:3px; }
+.fl [hidden] { display:none!important; }
+.fl-stack { display:grid; gap:var(--fl-space-4); min-width:0; }
+.fl-row { display:flex; align-items:center; gap:var(--fl-space-3); flex-wrap:wrap; }
+.fl-between { justify-content:space-between; }
+.fl .fl-btn, .fl-btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--fl-space-2); min-height:var(--fl-size-control);
+  padding:10px 19px; background:var(--fl-action); color:var(--fl-on-action);
+  border:1px solid transparent; border-radius:var(--fl-radius-pill); text-decoration:none;
+  font:600 var(--fl-label-size)/1.4 Inter,system-ui,sans-serif; letter-spacing:-.02em;
+  transition:transform var(--fl-duration-quick),box-shadow var(--fl-duration-quick);
+}
+.fl-btn:hover:not(:disabled) { box-shadow:inset 0 0 0 50px #80808028; }
+.fl-btn:active:not(:disabled) { transform:scale(.975); }
+.fl .fl-btn:disabled { cursor:not-allowed; opacity:.5; }
+.fl .fl-secondary { background:var(--fl-panel);color:var(--fl-ink);border-color:var(--fl-border); }
+.fl .fl-quiet { background:transparent;color:var(--fl-ink); }
+.fl .fl-accent,.fl .fl-btn[aria-pressed=true] { background:var(--fl-accent);color:var(--fl-on-accent); }
+.fl .fl-compact { min-height:var(--fl-size-compact); padding:7px 13px;font-size:13px; }
+.fl .fl-icon { width:44px;padding:0; }
+.fl-field { display:grid; gap:6px; font-size:var(--fl-label-size);font-weight:600;min-width:0; }
+.fl .fl-input,.fl-input {
+  background:var(--fl-panel);color:var(--fl-ink);border:1px solid var(--fl-edge);border-radius:var(--fl-radius-md);
+  min-height:var(--fl-size-control);padding:10px 12px;min-width:0;width:100%;font-size:1rem;font-weight:400;
+}
+.fl-input::placeholder { color:var(--fl-muted);opacity:1; }
+.fl textarea.fl-input { min-height:96px;resize:vertical; }
+.fl-input[aria-invalid=true] { border-color:var(--fl-danger); }
+.fl-error {color:var(--fl-danger);font-weight:400;font-size:14px;}
+.fl-help {font-weight:400;font-size:14px;color:var(--fl-muted);}
+.fl-check { display:flex;align-items:center;gap:10px;font-size:14px;min-height:40px;cursor:pointer; }
+.fl-check input {width:18px;height:18px;accent-color:var(--fl-accent);margin:0;flex:none;cursor:pointer;}
+.fl-check .fl-switch { appearance:none;position:relative;width:44px;height:26px;border-radius:24px;background:var(--fl-edge); }
+.fl-switch::before { content:"";display:block;position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:white;transition:transform var(--fl-duration-standard); }
+.fl-switch:checked {background:var(--fl-accent);}
+.fl-switch:checked::before { transform:translateX(18px); background:var(--fl-on-accent); }
+.fl-range, .fl-progress { width:100%;accent-color:var(--fl-accent);height:20px; }
+.fl-badge {display:inline-flex;align-items:center;gap:6px;line-height:1.5;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--fl-layer);color:var(--fl-ink);}
+.fl-alert {padding:16px;border-radius:var(--fl-radius-md);font-size:14px;background:var(--fl-tint);color:var(--fl-accent);}
+.fl-success {color:var(--fl-success);background:var(--fl-positive);}
+.fl-warning {color:var(--fl-warning);background:var(--fl-caution);}
+.fl-danger {color:var(--fl-danger);background:var(--fl-negative);}
+.fl-card,.fl-dialog {background:var(--fl-panel);color:var(--fl-ink);border:1px solid var(--fl-border);border-radius:var(--fl-radius-lg);padding:var(--fl-space-5);min-width:0;}
+.fl-dialog {width:min(420px,calc(100% - 32px));max-height:85dvh;padding:24px;box-shadow:0 24px 90px #0002;}
+.fl-dialog::backdrop {background:#090b1466;backdrop-filter:blur(3px);}
+.fl .fl-tabs {display:flex;gap:20px;border-bottom:1px solid var(--fl-border);max-width:100%;overflow-x:auto;}
+.fl-tabs [role=tab] {border:none;padding:10px 2px;background:none;color:var(--fl-muted);font-size:14px;min-height:44px;white-space:nowrap;border-bottom:2px solid transparent;}
+.fl-tabs [aria-selected=true] {color:var(--fl-ink);border-color:currentColor;font-weight:600;}
+.fl-tabs [role=tab]:focus-visible {outline-offset:-3px;}
+.fl-panel {padding-top:16px;animation:fl-in var(--fl-duration-standard) ease-out;}
+.fl-table {border-collapse:collapse;width:100%;font-size:14px;text-align:left;font-variant-numeric:tabular-nums;}
+.fl-table :is(th,td) {padding:12px 6px;border-bottom:1px solid var(--fl-border);}
+.fl-table th {color:var(--fl-muted);font-weight:400;}
+.fl-table .fl-amount {text-align:right;}
+.fl-scroll {overflow-x:auto;}
+.fl-avatar {width:42px;aspect-ratio:1;display:inline-grid;place-content:center;border-radius:50%;font-size:14px;font-weight:600;color:var(--fl-accent);background:var(--fl-tint);}
+.fl-details {font-size:14px;padding-block:10px;border-bottom:1px solid var(--fl-border);}
+.fl-details summary {font-weight:600;padding-block:5px;}
+.fl-details p {margin:8px 0;color:var(--fl-muted);}
+.fl-crumb a {color:var(--fl-muted);text-underline-offset:3px;}
+.fl-crumb {display:flex;gap:10px;flex-wrap:wrap;font-size:14px;}
+.fl-skeleton {background:var(--fl-layer);height:16px;border-radius:8px;animation:fl-pulse 1.4s infinite alternate;}
+.fl-spinner {width:22px;height:22px;border:3px solid var(--fl-layer);border-top-color:var(--fl-accent);border-radius:50%;display:inline-block;animation:fl-spin .8s linear infinite;}
+@keyframes fl-spin {to {transform:rotate(360deg)}}
+@keyframes fl-pulse {to {opacity:.4}}
+@keyframes fl-in {from {opacity:.3;transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce) {
+  .fl :is(.fl-spinner,.fl-skeleton,.fl-panel,.fl-btn,.fl-switch::before),.fl .fl-switch::before {animation:none;transition:none;}
+}
+@media (forced-colors:active) {
+  .fl-check .fl-switch {appearance:auto;}
+  .fl-switch::before {display:none;}
+  .fl-tabs [aria-selected=true] {border-color:Highlight;}
+}

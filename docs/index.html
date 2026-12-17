@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-fl-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Foldline UI by CocaDeveloper. A design system with live UI components, examples, tokens and practical design studies.">
+  <title>Foldline UI — CocaDeveloper</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="foldline.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="assets/icons.js"></script>
+  <script defer src="tokens.js"></script>
+  <script defer src="foldline.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="fl">
+  <a href="#main" class="skip">Skip to content</a>
+  <header><div class="wrap bar" id="bar"></div></header>
+  <main id="main" tabindex="-1"><noscript>Turn on JavaScript to explore the interactive catalog. The CSS library works without it.</noscript></main>
+  <footer class="wrap fl-row fl-between"><span>Foldline UI &nbsp; / &nbsp; by <a href="https://github.com/CocaDeveloper">CocaDeveloper</a></span><a href="https://github.com/CocaDeveloper/foldline-ui">GitHub ↗</a></footer>
+  <dialog class="fl-dialog" id="search" aria-label="Search Foldline UI">
+    <div class="fl-row fl-between"><label for="query">Search Foldline UI</label><button class="fl-btn fl-icon fl-quiet" data-fl-close aria-label="Close search">✕</button></div>
+    <input class="fl-input" id="query" type="search" autofocus placeholder="Search components, examples, guides…">
+    <div id="matches"></div>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>
