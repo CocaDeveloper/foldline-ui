@@ -49,17 +49,17 @@ test('catalog has stable unique IDs and real examples',()=>{
 test('index assets exist and all browser scripts parse',()=>{
   for(const match of read('docs/index.html').matchAll(/(?:href|src)="([^"#]+)"/g)){
     if(match[1].startsWith('https:'))continue;
-    const path='docs/'+match[1];assert.ok(existsSync(path),path);
+    const path='docs/'+match[1].split('?')[0];assert.ok(existsSync(path),path);
     if(path.endsWith('.js'))new Script(read(path));
   }
   for(const file of ['400','700'])assert.ok(existsSync('docs/assets/inter-'+file+'.woff'));
 });
 test('build reproduces the committed CSS and browser tokens',()=>{
-  const outputs=['docs/foldline.css','docs/tokens.js','docs/assets/export-kit.js'];
+  const outputs=['docs/index.html','docs/foldline.css','docs/tokens.js','docs/assets/export-kit.js'];
   const before=outputs.map(read);
   execFileSync(process.execPath,['scripts/build.mjs']);
   assert.deepEqual(outputs.map(read),before);
-  const css=read(outputs[0]);
+  const css=read('docs/foldline.css');
   for(const key of (css+read('docs/gallery.css')).matchAll(/var\((--fl-[\w-]+)/g))assert.ok(css.includes(key[1]+':'),key[1]);
 });
 

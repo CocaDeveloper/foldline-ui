@@ -4,7 +4,8 @@ function loadExportKit(){
   if(window.FoldlineExportKit)return Promise.resolve(window.FoldlineExportKit);
   if(!kitLoader)kitLoader=new Promise((resolve,reject)=>{
     const script=document.createElement('script');
-    script.src='assets/export-kit.js';
+    const loader=document.querySelector('script[src^="export.js"]');
+    script.src='assets/export-kit.js'+new URL(loader.src).search;
     script.onload=()=>resolve(window.FoldlineExportKit);
     script.onerror=()=>{kitLoader=null;script.remove();reject(new Error('Could not load export assets.'));};
     document.head.append(script);

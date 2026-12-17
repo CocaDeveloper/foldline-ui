@@ -2,6 +2,7 @@
 
 ## 1.2.0
 
+- Added content-based asset URLs so the page and its offline export bundle update together.
 - Added six live design styles to every example and connected all fifteen examples to the Style lab. The selected style follows the project menu and Next link.
 - Added shareable design URLs and preserved interactions while changing styles.
 - Added full-document copy, code inspection and HTML download. Files include local styles, the selected behavior and embedded artwork with the default demo data.
