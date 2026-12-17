@@ -25,6 +25,14 @@
     event.preventDefault();
     activate(items[(move[event.key]+items.length)%items.length]);
   });
+  document.addEventListener('input',event=>{
+    const field=event.target;
+    if(!field.matches('input[type=email][data-fl-validate]'))return;
+    const error=document.getElementById(field.getAttribute('aria-describedby'));
+    const valid=field.validity.valid;
+    field.setAttribute('aria-invalid',String(!valid));
+    if(error)error.textContent=valid?'':'Enter a complete email address.';
+  });
   document.addEventListener('click',event => {
     const button = event.target.closest('[data-fl-open],[data-fl-close],[data-fl-toggle],[data-fl-tabs] [role="tab"]');
     if (!button || button.disabled) return;

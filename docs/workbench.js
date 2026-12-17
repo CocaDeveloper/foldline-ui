@@ -1,7 +1,9 @@
 // One workbench for both the gallery and the Style lab.
 const swatch = style => `<button type="button" aria-pressed="false" aria-label="${style.name}" data-look="${style.slug}">
-  <span aria-hidden="true" style="background:${style.bg};color:${style.ink};font-family:${style.font}">Aa</span>
-  ${style.name}
+  <span class="look-sample" aria-hidden="true" style="--look:${style.bg};--paper:${style.panel};--type:${style.ink};--key:${style.action};font-family:'${displayFaces[style.slug]}',${style.font}">
+    <b>Aa</b><i></i>
+  </span>
+  <span class="look-title">${style.name} ${glyph('Check',14)}</span>
 </button>`;
 
 function studio(id,isLab){
@@ -15,13 +17,13 @@ function studio(id,isLab){
     <div class="fl-row fl-between titlebar">
       <div>
         <div class="project-picker">
-          <h1>${isLab?'Style lab':title}</h1>
+          <h1>${isLab?'Style <em>lab</em>':title}</h1>
           ${isLab?'<span class="project-name">'+title+'</span>':''}${glyph('ChevronDown',21)}
           <select aria-label="Switch example" title="Switch example" id="switch-example">
             ${keys.map(key=>`<option value="${key}" ${key===id?'selected':''}>${productIndex[key][0]}</option>`).join('')}
           </select>
         </div>
-        <p>${isLab?'Try any of the 15 examples in six styles.':desc}</p>
+        <p>${isLab?'Switch styles without losing your changes. Export the one you like.':desc}</p>
       </div>
       <div class="export-actions">
         <button class="fl-btn fl-secondary" data-download disabled>${glyph('Download',17)} Download HTML</button>
@@ -34,7 +36,13 @@ function studio(id,isLab){
   <div class="fl-row fl-between toolbar"><div class="fl-row">
     <button class="fl-btn fl-compact fl-secondary" data-resize="wide" aria-pressed="true">${glyph('Laptop',16)} Wide</button>
     <button class="fl-btn fl-compact fl-secondary" data-resize="mobile" aria-pressed="false">${glyph('Smartphone',16)} Narrow</button>
-  </div><button class="fl-btn fl-compact fl-quiet" data-reset>${glyph('RotateCcw',15)} Reset</button></div>
+  </div><div class="fl-row">
+    <button class="fl-btn fl-compact fl-quiet" data-reset>${glyph('RotateCcw',15)} Reset</button>
+    <button class="fl-btn fl-compact fl-quiet" data-focus-preview>${glyph('ScanLine',17)} Focus</button>
+  </div></div>
+  <dialog class="focus-stage" aria-label="Focused preview">
+    <div class="fl-row fl-between"><span>${title}</span><button class="fl-btn fl-secondary fl-compact" data-close-preview autofocus>${glyph('X',16)} Close</button></div>
+  </dialog>
   <style id="recipe-style"></style>
   <div class="frame f-${id}" id="labstage"><div class="screen fl-stack demo-${id}">${layout(id)}</div></div>
   <div class="note split">
@@ -68,6 +76,9 @@ function setupStudio(id,requested,route){
     $('#file-size').textContent=Math.ceil(new Blob([html]).size/1024)+' KB · HTML';
   }
   function choose(s,updateURL=true){
+    if(style&&style!==s&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      frame.firstElementChild.animate([{opacity:.5,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:270,easing:'cubic-bezier(.2,.75,.2,1)'});
+    }
     style=s;html=null;
     frame.dataset.recipe=s.slug;
     frame.dataset.flTheme=s.slug==='dark-glass'?'dark':'light';
@@ -96,6 +107,13 @@ function setupStudio(id,requested,route){
     event.stopPropagation();
     copy(event.currentTarget.href);
   };
+  const modal=$('.focus-stage'),anchor=$('#recipe-style');
+  $('[data-focus-preview]').onclick=()=>{
+    modal.append(frame);
+    modal.showModal();
+  };
+  $('[data-close-preview]').onclick=()=>modal.close();
+  modal.onclose=()=>{if(modal.isConnected)anchor.after(frame);};
   source.ontoggle=updateEditor;
   copies.forEach(b=>b.onclick=async()=>{
     const selected=style,content=code();

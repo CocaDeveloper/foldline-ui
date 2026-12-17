@@ -1,28 +1,53 @@
-// Reuse the gallery illustration for the repository cover.
-import { writeFileSync } from 'node:fs';
-function art(){
-  // A fan of folded blue sheets. Each cross section is a pair of cubic curves.
-  let ribbons='';
-  for(let i=0;i<=40;i++){
-    const p=i/40, x=54+195*p, y=127+122*p, k=88*Math.sin(p*Math.PI);
-    const fill=`hsl(${234+5*p},96%,${46+14*p}%)`;
-    ribbons+=`<path d="M ${x} ${y}
-      C ${x+85} ${y-2} ${x+97} ${y+166-k*.5} ${x+172} ${y+127-k}
-      S ${x+256} ${y-118-k*.46} ${x+337} ${y-118-k*.46}
-      L ${x+337} ${y-41-k*.46}
-      C ${x+267} ${y-40-k*.46} ${x+256} ${y+160-k} ${x+176} ${y+191-k}
-      S ${x+73} ${y+69} ${x} ${y+74} Z" fill="${fill}" stroke="#BBC7FF" stroke-width="1.05" stroke-linejoin="round"/>`;
-  }
-  return `<svg viewBox="-8 -38 660 507" aria-hidden="true"><g transform="rotate(-9 320 230)">${ribbons}</g></svg>`;
-}
-const wave = art();
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380">
-<rect width="1200" height="380" rx="22" fill="#f6f6f4"/>
-<g font-family="Arial,sans-serif" fill="#171717">
-<text x="66" y="92" font-size="22" fill="#394bd4">CocaDeveloper   /   v1.2.0</text>
-<text x="60" y="207" font-size="108" font-weight="700" letter-spacing="-7">Foldline UI</text>
-<text x="66" y="273" font-size="26" fill="#52545a">A design system for product interfaces.</text>
-</g>
-${wave.replace('<svg ','<svg x="650" y="20" width="500" height="350" ')}
-</svg>`;
-writeFileSync('guide/cover.svg',svg);
+// Run with Node from any directory. Reuse the same assets and colors as the live site.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+
+const file = path => new URL('../'+path, import.meta.url);
+const read = path => readFileSync(file(path), 'utf8');
+const {canvas, ink, muted, accent, border} = JSON.parse(read('src/tokens.json')).themes.dark;
+const version = JSON.parse(read('package.json')).version;
+const mark = read('docs/assets/mark.svg').match(/<svg[^>]*>([\s\S]+)<\/svg>/)[1];
+const stack = runInNewContext(read('docs/identity.js')+'\nfoldStudy("examples")', {}, {timeout:1000});
+const sheets = stack.match(/<svg[^>]*>([\s\S]+)<\/svg>/)[1]
+  .replace(/stroke-opacity="([\d.]+)"/g, (_,n)=>'stroke-opacity="'+Number(n).toFixed(3)+'"')
+  .replaceAll('/><path','/>\n    <path');
+
+// Outlined wordmark so the README needs no remote fonts or external stylesheets.
+// Manrope Bold and Fraunces Regular Italic. Licenses live under docs/assets/fonts.
+const wordmark = `
+    <path d="M68 237V154.9H117.4V168.7H81.7V189.1H110.6V202.8H81.7V237Z"/>
+    <path d="M148.8 238.7Q139.6 238.7 132.7 234.55Q125.8 230.4 122 223.05Q118.2 215.7 118.2 206.2Q118.2 196.5 122.1 189.2Q126 181.9 132.9 177.8Q139.8 173.7 148.8 173.7Q158.1 173.7 165 177.89999999999998Q171.9 182.1 175.75 189.39999999999998Q179.6 196.7 179.6 206.2Q179.6 215.8 175.75 223.10000000000002Q171.9 230.4 165 234.55Q158.1 238.7 148.8 238.7ZM148.8 225.8Q157.1 225.8 161.05 220.35000000000002Q165 214.9 165 206.2Q165 197.3 160.95 191.95Q156.9 186.6 148.8 186.6Q143.3 186.6 139.75 189.1Q136.2 191.6 134.5 196Q132.8 200.4 132.8 206.2Q132.8 215.2 136.85000000000002 220.5Q140.9 225.8 148.8 225.8Z"/>
+    <path d="M187.3 237V153.2H201V237Z"/>
+    <path d="M236.8 238.7Q228.3 238.7 221.95 234.45Q215.6 230.2 212.14999999999998 222.85Q208.7 215.5 208.7 206.2Q208.7 196.9 212.2 189.55Q215.7 182.2 222.14999999999998 177.95Q228.6 173.7 237.3 173.7Q246.1 173.7 252.05 177.95Q258 182.2 261.05 189.55Q264.1 196.9 264.1 206.2Q264.1 215.4 261.05 222.8Q258 230.2 251.9 234.45Q245.8 238.7 236.8 238.7ZM238.9 226.4Q244.4 226.4 247.8 223.85000000000002Q251.2 221.3 252.75 216.75Q254.3 212.2 254.3 206.2Q254.3 200.2 252.75 195.64999999999998Q251.2 191.1 247.89999999999998 188.55Q244.6 186 239.3 186Q233.8 186 230.2 188.75Q226.6 191.5 224.89999999999998 196.05Q223.2 200.6 223.2 206.2Q223.2 211.9 224.89999999999998 216.45Q226.6 221 230.05 223.7Q233.5 226.4 238.9 226.4ZM254.3 237V193.8H252.6V154.9H266.5V237Z"/>
+    <path d="M277.6 237V153.2H291.3V237Z"/>
+    <path d="M303.5 166.1V153.5H317.3V166.1ZM303.5 237V175.4H317.3V237Z"/>
+    <path d="M371 237V207.4Q371 204.5 370.6 200.95Q370.2 197.4 368.75 194.10000000000002Q367.3 190.8 364.4 188.7Q361.5 186.6 356.6 186.6Q354 186.6 351.4 187.45Q348.8 188.3 346.75 190.4Q344.7 192.5 343.45 196.1Q342.2 199.7 342.2 205.4L334 201.9Q334 194 337.05 187.65Q340.1 181.3 346.05 177.5Q352 173.7 360.6 173.7Q367.5 173.7 371.95 175.95Q376.4 178.2 379 181.75Q381.6 185.3 382.85 189.3Q384.1 193.3 384.5 196.85000000000002Q384.9 200.4 384.9 202.6V237ZM328.3 237V175.4H340.5V194.5H342.2V237Z"/>
+    <path d="M421.7 238.7Q412.3 238.7 405.25 234.64999999999998Q398.2 230.6 394.25 223.45Q390.3 216.3 390.3 206.9Q390.3 196.8 394.15 189.35000000000002Q398 181.9 404.9 177.8Q411.8 173.7 420.9 173.7Q430.5 173.7 437.15 178.2Q443.8 182.7 447.05 190.85Q450.3 199 449.5 210H435.9V205Q435.9 195 432.4 190.4Q428.9 185.8 421.4 185.8Q413 185.8 408.9 191Q404.8 196.2 404.8 206.2Q404.8 215.6 408.9 220.7Q413 225.8 420.9 225.8Q425.9 225.8 429.6 223.55Q433.3 221.3 435.3 217.1L448.9 221.2Q445.3 229.5 437.95000000000005 234.1Q430.6 238.7 421.7 238.7ZM400.5 210V199.7H442.8V210Z"/>
+    <path d="M536.5 213.2 548.8 170.9Q549.8 167.3 549.2 165.25Q548.6 163.2 546.1 162.4L543.9 161.9Q542.3 161.3 541.65 160.75Q541 160.2 541.1 159.4Q541.1 158.5 541.9000000000001 157.85Q542.7 157.2 544.3 157.2H564.2Q565.5 157.2 566.15 157.75Q566.8 158.3 566.8 159.1Q566.8 160.2 566.15 160.8Q565.5 161.4 563.8 161.9L561 162.5Q558.5 163.3 556.9 165.2Q555.3 167.1 554.1 171.2L541.8 213.6Q539.4 222.1 535.0999999999999 227.6Q530.8 233.1 524.5999999999999 235.8Q518.4 238.5 510.1 238.5Q502.6 238.5 497.70000000000005 236Q492.8 233.5 490.45000000000005 229.2Q488.1 224.9 488.1 219.5Q488.1 217.3 488.6 214.2Q489.1 211.1 489.9 207.7Q490.7 204.3 491.5 201.4L501.1 166.9Q501.7 165.2 501.29999999999995 163.95Q500.9 162.7 499.5 162.3L496.4 161.6Q495.1 161.1 494.6 160.6Q494.1 160.1 494.1 159.2Q494.1 158.3 494.9 157.75Q495.7 157.2 497.1 157.2H521.8Q524.5 157.2 524.5 159Q524.4 159.8 523.7 160.5Q523 161.2 521.4 161.6L517.8 162.4Q516.3 162.8 515.4 163.85000000000002Q514.5 164.9 513.9 167L504.2 201.4Q502.6 207.6 501.85 211.89999999999998Q501.1 216.2 501 219.2Q501 226.1 504.8 229.6Q508.6 233.1 515.2 233.1Q522.6 233.1 528.05 228.39999999999998Q533.5 223.7 536.5 213.2Z"/>
+    <path d="M576.3 228Q575.8 229.8 576.25 230.8Q576.7 231.8 578.2 232L581.4 232.7Q582.6 233 583.1 233.5Q583.6 234 583.6 234.8Q583.6 235.8 582.7 236.4Q581.8 237 580.3 237H556Q554.4 237 553.8 236.45Q553.2 235.9 553.2 235Q553.2 234.1 553.85 233.5Q554.5 232.9 555.7 232.6L559.2 232Q560.9 231.6 561.9 230.64999999999998Q562.9 229.7 563.5 227.8Q564.1 225.6 565.1500000000001 221.8Q566.2 218 567.5 213.1Q568.8 208.2 570.3 202.75Q571.8 197.3 573.25 191.85000000000002Q574.7 186.4 575.95 181.45Q577.2 176.5 578.2 172.5Q579.2 168.5 579.6 166.1Q580 164.4 579.6 163.5Q579.2 162.6 577.7 162.3L574.3 161.5Q573.1 161.2 572.6 160.7Q572.1 160.2 572.1 159.4Q572.1 158.3 573.1 157.75Q574.1 157.2 576 157.2H600Q601.6 157.2 602.2 157.7Q602.8 158.2 602.8 159Q602.8 160 602.0999999999999 160.6Q601.4 161.2 600 161.5L596.3 162.4Q594.7 162.8 593.8 163.55Q592.9 164.3 592.4 166Q591.7 168.5 590.55 172.7Q589.4 176.9 588 182.10000000000002Q586.6 187.3 585.05 192.95Q583.5 198.6 582.05 204.14999999999998Q580.6 209.7 579.4000000000001 214.5Q578.2 219.3 577.35 222.8Q576.5 226.3 576.3 228Z"/>
+`;
+
+const cover = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+  <title id="title">Foldline UI by CocaDeveloper</title>
+  <desc id="desc">A design system for product interfaces, version ${version}. A stack of golden outlines twists into a folded ribbon.</desc>
+  <defs>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="1.05" fill="${muted}"/>
+    </pattern>
+    <radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+    <mask id="screen"><ellipse cx="893" cy="191" rx="306" ry="187" fill="url(#fade)"/></mask>
+  </defs>
+  <rect x=".5" y=".5" width="1199" height="379" rx="24" fill="${canvas}" stroke="${border}"/>
+  <g transform="translate(64 61) scale(.94)">${mark}</g>
+  <text x="111" y="87" font-family="Arial, sans-serif" font-weight="bold" font-size="23" letter-spacing="-.8" fill="${ink}">CocaDeveloper</text>
+  <path d="M289 67v23" stroke="${border}" stroke-width="2"/>
+  <text x="312" y="86" font-family="monospace" font-size="19" fill="${accent}">v${version}</text>
+  <g fill="${ink}">${wordmark}  </g>
+  <text x="66" y="305" font-family="Arial, sans-serif" font-size="27" letter-spacing="-.6" fill="${muted}">A design system for product interfaces.</text>
+  <rect x="588" y="2" width="610" height="376" opacity=".52" fill="url(#grid)" mask="url(#screen)"/>
+  <g transform="translate(598 57) scale(1.25)" fill="${canvas}" stroke="${accent}" stroke-width="1.15">
+    ${sheets}
+  </g>
+</svg>
+`;
+writeFileSync(file('guide/cover.svg'),cover);

@@ -6,6 +6,11 @@ Record the commit, browser, theme, width, zoom, input method and expected task. 
 
 | Scenario | Steps | Expected result |
 | --- | --- | --- |
+| Switch styles | Change the number of hikers, switch to Editorial and open Focus | The selection and total survive the style change and closing Focus |
+| Check variants | Find the Button, select Pending, change the preview theme and copy | The markup matches the selected variant and theme |
+| Test a type role | Set body, edit tracking and reset | The specimen and copied CSS reflect the controls |
+| Review a study | Try both versions of the same form and resize the page | Labels and entered values remain understandable in the improved example |
+| Check a guide | Save a checklist item, switch chapters, return, then reset | When storage is available the item remains checked until reset |
 | Find a component | Open search, type “tabs”, press Enter | The component page loads and search closes |
 | Move through tabs | Use Left, Right, Home, End and Tab | One selected tab, one panel, visible focus |
 | Check the project board | Filter, enter a query with no results, create a project | Empty state then new row, filters reset |

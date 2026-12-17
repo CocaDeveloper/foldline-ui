@@ -70,7 +70,7 @@ window.FoldlineTokens = {
   },
   "themes": {
     "light": {
-      "canvas": "#FDFDFC",
+      "canvas": "#FAFAF8",
       "panel": "#FFFFFF",
       "wash": "#F5F5F3",
       "layer": "#EAEAE7",
@@ -80,38 +80,38 @@ window.FoldlineTokens = {
       "edge": "#82838A",
       "action": "#19191B",
       "on-action": "#FFFFFF",
-      "accent": "#394BD4",
+      "accent": "#77500D",
       "on-accent": "#FFFFFF",
-      "tint": "#E9ECFF",
+      "tint": "#FCF0D1",
       "success": "#116448",
       "positive": "#DDF7EA",
       "danger": "#B32736",
       "negative": "#FFF0F1",
       "warning": "#815000",
       "caution": "#FFF2D2",
-      "focus": "#394BD4"
+      "focus": "#77500D"
     },
     "dark": {
-      "canvas": "#0A0A0A",
-      "panel": "#161617",
-      "wash": "#1D1D20",
+      "canvas": "#101011",
+      "panel": "#19191B",
+      "wash": "#202022",
       "layer": "#2C2D31",
-      "ink": "#F7F8F8",
+      "ink": "#F7F6F2",
       "muted": "#ABAFB9",
-      "border": "#303034",
+      "border": "#323235",
       "edge": "#878894",
       "action": "#EEEEF0",
       "on-action": "#151517",
-      "accent": "#AEB9FF",
-      "on-accent": "#141947",
-      "tint": "#272D56",
+      "accent": "#FFDA77",
+      "on-accent": "#221B08",
+      "tint": "#393121",
       "success": "#85E6BA",
       "positive": "#13392F",
       "danger": "#FFABB1",
       "negative": "#481E27",
       "warning": "#FFDA87",
       "caution": "#3F2E11",
-      "focus": "#B2BDFF"
+      "focus": "#FFDA77"
     }
   }
 };

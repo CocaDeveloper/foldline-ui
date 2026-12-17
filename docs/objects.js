@@ -1,41 +1,104 @@
-// Local illustrations use the same dimensions and state as the demo controls.
+// Each sample is local and deterministic, including its grain and mineral veins.
 const materials=[
- ['White oak','repeating-linear-gradient(94deg,#c49c71,#debd93 2%,#d3ad80 3%,#d3af86 7%)'],
- ['Cloud marble','repeating-linear-gradient(125deg,#e8e6de,#cac7c3 7%,#b0a9a1 7.5%,#e5e2db 8%,#f6f5f0 22%)'],
- ['Walnut','repeating-linear-gradient(85deg,#553a29,#865b41 3%,#674b38 5%,#61402d 6%)'],
- ['Basalt','radial-gradient(#96958b 0.8px,transparent 1px) 0 0/6px 6px,#494747']
+ ['White oak',[
+   'repeating-radial-gradient(ellipse 18% 175% at 38% 4%,#96441112,transparent 4%,#ffedc83d 6%,transparent 12%)',
+   'repeating-linear-gradient(92deg,#61341d1f,transparent 1px,#fff4c827 3px,transparent 6px)',
+   'linear-gradient(91deg,#bc8c5b,#edcba0 23%,#cd9d6a 43%,#e4bf92 64%,#bf8e5d 69%,#ddb888)'
+ ].join(',')],
+ ['Cloud marble',[
+   'linear-gradient(31deg,transparent 38%,#8b83803a 39%,#deded833 40%,transparent 45%)',
+   'radial-gradient(ellipse 110% 141% at 109% -6%,transparent 60%,#c3b7a973 64%,#9a8e8085 65%,#e8e8e536 66%,transparent 69%)',
+   'repeating-linear-gradient(118deg,transparent,#e9e8e3 14%,#cccac58c 16%,#a8a4a27d 16.5%,#ecece9 17%,transparent 30%)',
+   'linear-gradient(125deg,#dedfdb,#fff 36%,#dddcd6 74%,#f8f8f6)'
+ ].join(',')],
+ ['Walnut',[
+   'repeating-radial-gradient(ellipse 38% 140% at 80% 124%,#2b110d44,transparent 4%,#d6925242 5%,transparent 8%)',
+   'repeating-linear-gradient(87deg,#25161322,#bc7f4752 1px,transparent 3px,#30150d33 5px,transparent 9px)',
+   'linear-gradient(95deg,#422619,#98613e 29%,#552e20 49%,#633a25 65%,#885033 84%,#472b22)'
+ ].join(',')],
+ ['Basalt',[
+   'radial-gradient(ellipse 1.1px .8px at 63% 44%,#e7e1d952,transparent) 0 0/7px 13px',
+   'radial-gradient(ellipse 1px 2px at 18% 81%,#0008,transparent) 0 0/11px 9px',
+   'radial-gradient(ellipse 2px 1px at 31% 18%,#e1dbd940,transparent) 0 0/13px 21px',
+   'linear-gradient(147deg,#4d5050,#25292a 49%,#393d3c 67%,#202326)'
+ ].join(',')]
 ];
-function cabinets(count,wood){
-  const width=count*96, x=(610-width)/2;
-  return `<svg viewBox="0 0 610 322" role="img" aria-label="${count} base cabinets, ${24*count} inches wide, front view">
-    <path d="M20 265h570M${x} 84v-42m${width} 42v-42M${x} 51h${width}M${x-5} 56l10-10m${width-10} 10l10-10" stroke="#526070" fill="none"/>
-    <g font-family="monospace" font-size="18" text-anchor="middle" fill="#324051"><text x="305" y="35">${count*24}″</text>
-    <rect x="${x+3}" y="250" width="${width-6}" height="15" fill="#44372c"/>
-    <rect x="${x-5}" y="112" width="${width+10}" height="9" fill="#fcfaf6" stroke="#706c67"/>
-    <path d="M275 112V83q0-24 23-24t23 24v2M285 112V96h12" fill="none" stroke="#343536" stroke-width="5"/>
-    ${Array.from({length:count},(_,i)=>`<g transform="translate(${x+i*96},121)">
-      <rect width="96" height="129" fill="${wood}" stroke="#493828"/>
-      ${Array.from({length:19},(_,j)=>`<path d="M${3+j*5} 1v127" stroke="#362716" opacity="${.03+(j*5%7)/70}" stroke-width="2"/>`).join('')}
-      <path d="M0 32h96M48 32v97" stroke="#3c3026" fill="none"/>
-      <path d="M33 15h30M40 45v18m16-18v18" stroke="#2f2c28" stroke-width="3"/>
-      <text x="48" y="172">B24</text></g>`).join('')}</g></svg>`;
+
+function cabinets(count,wood,view='elevation'){
+  const width=count*96, x=(610-width)/2, plan=view==='plan';
+  const faces=Array.from({length:count},(_,i)=>{
+    const grain=Array.from({length:26},(_,j)=>{
+      const u=2+3.6*j,k=Math.sin(i*18+j)*1.6;
+      return `<path d="M${u} 2q${k} 28 0 68t0 56" stroke="#281b0d" stroke-width="${j%3+1}" opacity="${.025+.048*(j%5)/5}" fill="none"/>`;
+    }).join('');
+    return `<g transform="translate(${x+i*96},${plan?104:121})">
+      <rect x="1" y="1" width="94" height="${plan?94:127}" fill="${wood}"/>
+      ${plan?`<path d="M3 3h90v90H3z" stroke="#423530" fill="#ffffff5e"/>
+        <path d="M0 96v48m96-48v48" stroke="#443a35" stroke-width="2"/>
+        <path d="M0 144a48 48 0 0 0 48-48a48 48 0 0 0 48 48" fill="none" stroke="#435567" stroke-dasharray="3 3"/>
+        <text x="48" y="55" font-size="20" style="fill:#221e18">B24</text>`:
+        `${grain}<rect width="94" height="127" x="1" y="1" fill="url(#cab-light)"/>
+        <path d="M1 33h94M48 33v96" stroke="#322219" stroke-width="1.8"/>
+        <path d="M2 35h93M50 35v92" stroke="#fff5db77" fill="none"/>
+        <path d="M34 17h28M40 46v17m16-17v17" stroke="#2a2521" stroke-width="3.4" stroke-linecap="round"/>
+        <text x="48" y="172">B24</text>`}
+    </g>`;
+  }).join('');
+  return `<svg viewBox="0 0 610 316" role="img" aria-label="${count} base cabinets, ${24*count} inches wide, ${plan?'top':'front'} view">
+    <defs><linearGradient id="cab-light" x2="0" y2="1">
+      <stop stop-color="#150c08" stop-opacity=".3"/><stop offset=".065" stop-color="#fff7dd" stop-opacity=".17"/>
+      <stop offset=".7" stop-color="#361b10" stop-opacity=".05"/><stop offset="1" stop-color="#221305" stop-opacity=".17"/>
+    </linearGradient></defs>
+    <g fill="#283545" font-family="ui-monospace,monospace" font-size="19" text-anchor="middle">
+      <path d="M${x} 91v-48m${width} 48v-48M${x} 53h${width}M${x-6} 59l12-12m${width-12} 12l12-12" stroke="#475969" stroke-width="1.4" fill="none"/>
+      <text x="305" y="36" font-size="24" font-weight="600">${count*24}″</text>
+      ${plan?`<path d="M10 103h590" stroke="#5e625f" stroke-width="5"/><text x="305" y="284" font-size="16">DOOR SWING</text>`:
+        `<path d="M14 265h582" stroke="#6f7980"/>
+        <rect x="${x+3}" y="249" width="${width-6}" height="16" fill="#42392f"/>
+        <rect x="${x-4}" y="112" width="${width+8}" height="9" rx="1" fill="#fcfaf6" stroke="#706c67"/>
+        <path d="M${x+width-75} 94q6 18 28 18t28-18z" fill="#644737"/>
+        <path d="M${x+width-69} 85q4 9 22 9t22-9z" fill="#b3825d"/>`}
+      <rect x="${x}" y="${plan?104:121}" width="${width}" height="${plan?96:129}" fill="#392b20"/>${faces}
+    </g></svg>`;
 }
+
+// Loft adjacent vertical flutes along a curved profile, then shade each rib.
 function vessel(color){
+  const profile=(i)=>{
+    const t=i/36,theta=(t-.5)*Math.PI;
+    const f=Math.sin(theta),d=Math.cos(theta);
+    const pt=(r,y,twist=0)=>`${(150+f*r+twist*d*d).toFixed(2)} ${(y+d*6).toFixed(2)}`;
+    return [pt(40,30),pt(38,102,-22),pt(111,105,-21),pt(97,196,9),pt(93,223,15),pt(74,247,15),pt(58,251,8)];
+  };
+  const ribs=Array.from({length:36},(_,i)=>{
+    const a=profile(i),b=profile(i+1);
+    return `<path d="M${a[0]}C${a.slice(1).join(' ')}L${b[6]}C${b.slice(0,6).reverse().join(' ')}Z" fill="${color}" stroke="${color}" stroke-width=".8"/>
+      <path d="M${a[0]}C${a.slice(1).join(' ')}" fill="none" stroke="#190f0f" opacity=".32" stroke-width="${i<3||i>32?1:2}"/>
+      <path d="M${a[0]}C${a.slice(1).join(' ')}" fill="none" stroke="#ffebd5" opacity="${.12+.36*Math.sin(Math.PI*i/36)}" transform="translate(${Math.sin(Math.PI*i/36)*2.7},0)" stroke-width="1.8"/>`;
+  }).join('');
+  const l=profile(0),r=profile(36);
   return `<svg viewBox="0 0 300 286" role="img" aria-label="Fluted vase">
-    <ellipse cx="150" cy="255" rx="97" ry="12" fill="#492b23" opacity=".12"/>
-    ${Array.from({length:47},(_,i)=>{
-      const p=i/46, z=Math.sin((p-.5)*Math.PI);
-      const s=150+z*45, y=37+Math.cos((p-.5)*Math.PI)*8;
-      const path=`M${s} ${y} C${s-16} 104 ${150+z*124} 125 ${150+z*95} 212 Q${150+z*87} 246 ${150+z*65} ${248+12*Math.cos((p-.5)*Math.PI)}`;
-      return `<path d="${path}" stroke="${color}" stroke-width="10" stroke-linecap="round" fill="none"/><path d="${path}" stroke="black" stroke-width="10" opacity="${.05+.36*p}" fill="none"/><path d="${path}" stroke="#fff" opacity="${.45*Math.sin(p*Math.PI)**.5}" stroke-width="3" fill="none"/>`;
-    }).join('')}
-    <ellipse cx="150" cy="37" rx="46" ry="7" fill="#342620" stroke="${color}" stroke-width="6"/></svg>`;
+    <defs>
+      <radialGradient id="vase-shadow"><stop stop-color="#291811" stop-opacity=".55"/><stop offset="1" stop-color="#30150b" stop-opacity="0"/></radialGradient>
+      <radialGradient id="vase-light" cx=".31" cy=".41" r=".74"><stop stop-color="#fff4da" stop-opacity=".33"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".83" stop-color="#170d0a" stop-opacity=".51"/><stop offset="1" stop-color="#190c07" stop-opacity=".65"/></radialGradient>
+    </defs>
+    <ellipse cx="165" cy="254" rx="117" ry="17" fill="url(#vase-shadow)"/>
+    ${ribs}
+    <path d="M${l[0]}C${l.slice(1).join(' ')}Q150 263 ${r[6]}C${r.slice(0,6).reverse().join(' ')}Z" fill="url(#vase-light)"/>
+    <ellipse cx="150" cy="30" rx="38" ry="6" fill="#2b1e18" stroke="${color}" stroke-width="5"/>
+    <path d="M110 30a40 8 0 0 1 79 0" fill="none" stroke="#fff6df" opacity=".55" stroke-width="1.5"/>
+  </svg>`;
 }
+
 function sheet(w,h){
   const nx=Math.floor(96/w),ny=Math.floor(48/h);
-  return `<svg viewBox="0 0 480 240" role="img" aria-label="${nx*ny} panels on a 96 by 48 inch sheet">
-    <rect width="480" height="240" fill="#85aa97"/>
+  return `<svg viewBox="0 0 480 240" role="img" aria-label="${nx*ny} panels of ${w} by ${h} inches on a 96 by 48 inch sheet">
+    <defs><pattern id="sheet-remnant" patternUnits="userSpaceOnUse" width="8" height="8">
+      <rect width="8" height="8" fill="#47766c"/><path d="M0 8L8 0" stroke="#b5d3bb"/>
+    </pattern></defs>
+    <rect width="480" height="240" fill="url(#sheet-remnant)"/>
     ${Array.from({length:nx*ny},(_,i)=>`<g transform="translate(${i%nx*w*5},${Math.floor(i/nx)*h*5})">
-      <rect width="${w*5-2}" height="${h*5-2}" x="1" y="1" fill="${i%2?'#caeeda':'#d9f4c8'}" stroke="#1d5945"/>
-      <text x="${w*2.5}" y="${h*2.5+5}" text-anchor="middle" font-size="14" font-family="monospace" fill="#275140">${i+1}</text></g>`).join('')}</svg>`;
+      <rect width="${w*5-1.5}" height="${h*5-1.5}" x=".75" y=".75" fill="${i%2?'#d4efdb':'#e7f6d7'}" stroke="#225a48"/>
+      <path d="M6 15V6h9" fill="none" stroke="#65967b" stroke-width="1.5"/>
+      <text x="${w*2.5}" y="${h*2.5+6}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="18" font-weight="600" fill="#234537">${String(i+1).padStart(2,'0')}</text></g>`).join('')}</svg>`;
 }

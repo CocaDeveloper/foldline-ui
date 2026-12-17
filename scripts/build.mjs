@@ -34,7 +34,17 @@ for (const name of ['film','realm','room','trail']) {
   const path='assets/scenes/'+name+'.webp';
   assets[path]='data:image/webp;base64,'+readFileSync(new URL('../docs/'+path,import.meta.url)).toString('base64');
 }
+const fonts={};
+for(const [family,filename,license] of [
+  ['Manrope','Manrope_700Bold','manrope'],
+  ['Fraunces','Fraunces_400Regular','fraunces'],
+  ['Space Grotesk','SpaceGrotesk_700Bold','space-grotesk']
+]){
+  const data=readFileSync(new URL('../docs/assets/fonts/'+filename+'.woff',import.meta.url));
+  fonts[family]={url:'data:font/woff;base64,'+data.toString('base64'),notice:read('docs/assets/fonts/'+license+'-OFL.txt')};
+}
 const pack={
+  fonts,
   css:sheet+'\n'+read('docs/studio.css'),
   controls:read('docs/foldline.js'),
   notice:read('docs/assets/Lucide-LICENSE.txt'),

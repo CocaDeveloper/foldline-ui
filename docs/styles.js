@@ -20,6 +20,10 @@ const stylesList=directions.map(([name,note,example,bg,panel,ink,action,on,radiu
   const slug=name.toLowerCase().replaceAll(' ','-');
   return {name,note,example,slug,bg,panel,ink,action,on,radius,font,shadow,border,pad,muted,wash,line,accent};
 });
+const displayFaces={
+  'quiet-minimal':'Manrope',editorial:'Fraunces','swiss-grid':'Space Grotesk',
+  'dark-glass':'Manrope','soft-color':'Manrope','neo-brutalist':'Space Grotesk'
+};
 const preferred={
   showroom:'editorial',overview:'soft-color',trail:'quiet-minimal',kitchen:'quiet-minimal',
   film:'dark-glass',projects:'quiet-minimal',realm:'dark-glass',estimate:'swiss-grid',
@@ -38,14 +42,14 @@ const refinements={
 .frame .screen .fl-btn { padding-inline: 22px; }
 .frame .screen .fl-badge { border-radius: 24px; }`,
   editorial:`
-.frame .screen :is(h2,h3,.number,#total,#measure) { font-family: Georgia,serif; font-weight: 400; letter-spacing: -.04em; }
+.frame .screen :is(h2,h3,.number,#total,#measure) { font-family: Fraunces,Georgia,serif; font-weight: 400; letter-spacing: -.04em; }
 .frame .screen .fl-field, .frame legend { text-transform: uppercase; font: 600 .75rem/1.5 system-ui; letter-spacing: .12em; }
 .frame .screen .fl-input { text-transform: none; font: 400 1rem/1.4 system-ui; border-width: 0 0 1px; padding-inline: 2px; }
 .frame .screen .fl-btn { letter-spacing: .04em; font-weight: 500; }
 .frame .screen .fl-badge { border-radius: 0; }
 .frame .workbench { background-color: #eae2d4; }
 .frame .clay { background: #e7d4bb; }
-.frame :is(.chapters button,.item) { font-family: Georgia,serif; font-size: 1.15rem; }
+.frame :is(.chapters button,.item) { font-family: Fraunces,Georgia,serif; font-size: 1.15rem; }
 .frame .interior, .frame .cinema { min-height: clamp(260px,40cqw,465px); }
 .frame .screen.demo-trail { width: min(100%, 900px); }
 @container viewport (min-width: 750px) {
@@ -175,5 +179,15 @@ function recipeCSS(s){
   .frame .screen .fl-tabs { gap: 10px; }
   .frame .screen .fl-tabs [role=tab] { font-size: 13px; }
 }
-${refinements[s.slug].replaceAll('.frame {','.frame[data-recipe] {')}`;
+${refinements[s.slug].replaceAll('.frame {','.frame[data-recipe] {')}
+.frame[data-recipe] .screen :is(h2,h3,.number) {
+  font-family: "${displayFaces[s.slug]}", ${s.font};
+  font-weight: ${s.slug==='editorial'?400:700};
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .frame .screen :is(.materials, .chapters, .fl-row) button { transition: background-color .18s, color .18s, border-color .18s, transform .18s; }
+  .frame .screen :is(.materials,.chapters) button:hover { transform: translateY(-2px); }
+  .frame .screen :is(.materials,.chapters) button:active { transform: translateY(0); }
+}`;
 }

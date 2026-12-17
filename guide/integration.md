@@ -32,6 +32,7 @@ Use a form handler for application logic. The sample keeps data on the page. Val
 | Hook | Contract |
 | --- | --- |
 | `data-fl-theme` | Set to light or dark on a page or a .fl region. Also set background to var(--fl-canvas) on a custom theme boundary. |
+| `data-fl-validate` | On a required email input, give `aria-describedby` the ID of a dedicated error element with `aria-live="polite"`. The script updates the message and `aria-invalid` on input. Keep permanent hints separate. |
 | `data-fl-toggle` | A type=button with aria-pressed toggles that value on activation. The app owns persistence. |
 | `data-fl-open="id"` | Opens the native dialog with that ID. Provide aria-labelledby and a visible close button. |
 | `data-fl-close` | Closes the nearest dialog. Use type=button inside forms. |
@@ -52,7 +53,7 @@ The tab pattern uses automatic activation for immediately available local conten
 }
 ```
 
-Override coupled roles together. Check both themes after an override. The gallery font files are optional. To use them, include the font-face declarations from gallery.css with the corresponding font files and notice. Otherwise the system font is used. Icons in snippets are inline SVG. Preserve the icon notice when redistributing them.
+Override coupled roles together. Check both themes after an override. The gallery pairs Manrope headings with Fraunces accents, Inter body copy and DM Mono labels. Swiss grid and Neo-brutalist samples use Space Grotesk. These local Latin font subsets are optional. To use them, include the font-face declarations from gallery.css with the corresponding font files and notice. Otherwise the system font is used. Icons in snippets are inline SVG. Preserve the icon notice when redistributing them.
 
 ## Working with frameworks
 
@@ -64,4 +65,4 @@ A design URL ends with `#examples/{project}/{style}` or `#styles/{project}/{styl
 
 The exported file is an entire HTML document. Place it in its own file. Each export uses a clean call to the layout function and the selected initializer. This keeps user-entered names, emails and other session data out of the source. Narrow view is a preview tool. Exported screens always adapt to the available width. The examples simulate their workflows entirely in the browser.
 
-The export kit is a generated local script so the source folder can also run from a file URL. Rebuild with `npm run build` after changing anything bundled by `scripts/build.mjs`. The output uses system fonts and inline drawings. Photographic screens embed only their own WebP image. Preserve the icon notices in copied source. To integrate a design into another application, move the styles to your stylesheet and replace the demo behavior with your own handlers. Adapt inline script and style elements if the destination enforces a strict content security policy.
+The export kit is a generated local script so the source folder can also run from a file URL. Rebuild with `npm run build` after changing anything bundled by `scripts/build.mjs`. The output embeds a single WOFF heading font, its license and any inline drawings. Body text uses system fonts. If your app has a content security policy, account for the embedded font and image data URLs. Photographic screens embed only their own WebP image. Preserve the icon notices in copied source. To integrate a design into another application, move the styles to your stylesheet and replace the demo behavior with your own handlers. Adapt inline script and style elements if the destination enforces a strict content security policy.

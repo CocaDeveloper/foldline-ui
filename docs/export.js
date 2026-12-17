@@ -34,6 +34,7 @@ function behaviorSource(id,kit){
 
 function standalone(id,style,kit){
   const title=productIndex[id][0]+' · '+style.name;
+  const family=displayFaces[style.slug],font=kit.fonts[family];
   const markup=layout(id).replace(/src="(assets\/scenes\/[^"]+)"/g,(_,path)=>{
     if(!kit.assets[path])throw new Error('Missing example image');
     return 'src="'+kit.assets[path]+'"';
@@ -48,6 +49,13 @@ function standalone(id,style,kit){
   <title>${title}</title>
   <meta name="author" content="CocaDeveloper">
   <style>
+/* ${font.notice} */
+@font-face {
+  font-family: "${family}";
+  src: url("${font.url}") format("woff");
+  font-weight: ${style.slug==='editorial'?400:700};
+  font-display: swap;
+}
 /* Foldline UI · ${title}
    Standalone demo. Images are embedded. All actions use sample data. */
 body { margin: 0; letter-spacing: -.015em; }

@@ -60,6 +60,10 @@ module.exports=async function checkExports(browser,products){
         await output.goto('about:blank');
         await output.setContent(html);
         assert.deepEqual(await output.evaluate(sample),look,label);
+        assert.ok(await output.evaluate(async()=>{
+          await document.fonts.ready;
+          return document.fonts.size===1&&[...document.fonts].every(face=>face.status==='loaded');
+        }),label+' embedded font');
         assert.ok(await output.evaluate(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0)),label);
         for(const width of [1440,320]){
           await output.setViewportSize({width,height:860});

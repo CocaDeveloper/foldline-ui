@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0
+
+- Rebuilt the six sections with graphite and amber color roles, local typefaces, folded line illustrations and motion that respects reduced-motion preferences.
+- Added 93 component variants, filters, markup previews and a validation hook for email fields.
+- Refreshed all 15 demos, including plan and elevation views, material selections, order summaries and scheduling. Added a full-window preview, six style swatches and embedded display fonts for all 90 exports.
+- Added a type playground, CSS copy controls, contrast checks and interactive spacing, radius and motion samples.
+- Reworked eight before-and-after studies and six linked guide chapters. The review checklist saves locally and the Codex brief follows the selected project and style.
+- Expanded browser checks for variants, studies, guides, responsive layouts and offline typefaces.
+
 ## 1.2.0
 
 - Added content-based asset URLs so the page and its offline export bundle update together.

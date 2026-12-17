@@ -43,44 +43,67 @@ function poster(id) {
   const cap=(name,icon)=>row(`${glyph(icon)} ${name}`,glyph('Ellipsis'));
   const stripe=(t,c)=>row(t,`<em>${c}</em>`);
   switch(id){
-    case 'showroom':return `${scene('room')}<div class="covercopy">${row(ribbon,'Collections　 Studio　 ☰')}<div><small>THE RESIDENCE COLLECTION</small><div class="serif">Wood &amp; stone</div><span class="tour">Explore kitchens　 ↗</span></div></div>`;
-    case 'overview':return mini(`${row('Total revenue','This week ▾')}<div class="amt">$3,855.00 <em>↗ 37.4%</em></div>${chart([450,270,610,530,440,815,740],true)}${daysLine}`);
+    case 'showroom':return `${scene('room')}<div class="covercopy">${row(ribbon,`Collections　 Studio　 ${glyph('Menu')}`)}<div><small>THE RESIDENCE COLLECTION</small><div class="serif">Wood &amp; stone</div><span class="tour">Explore kitchens ${glyph("ArrowUpRight")}</span></div></div>`;
+    case 'overview':return mini(`${row('Total revenue',`This week ${glyph('ChevronDown')}`)}<div class="amt">$3,855.00 <em>${glyph("ArrowUpRight")} 37.4%</em></div>${chart([450,270,610,530,440,815,740],true)}${daysLine}`);
     case 'trail':return `<div class="travel">${scene('trail')}<div class="heart">${glyph('Heart')}</div><div class="trip"><small>ITALY　 /　 1 DAY</small><b>The Dolomites</b>${row('$86 per person',glyph('ArrowRight'))}</div></div>`;
-    case 'kitchen':return `<div class="draft">${row(`${glyph('Box')}　Elevation`,'1 : 20')}${cabinets(4,'#a8835b')}${row('Cabinet run','96 in')}</div>`;
+    case 'kitchen':return `<div class="draft">${row(`${glyph('Box')} Elevation`,'Front view')}${cabinets(4,'#d7a778')}${row('White oak','4 units')}</div>`;
     case 'film':return `${scene('film')}<div class="covercopy">${row('ORIGINAL SERIES',bookmark())}<div><small>DRAMA　 /　 3 EPISODES</small><div class="serif">Last Train</div><i>▶　Episodes</i></div></div>`;
-    case 'projects':return mini(`${cap('Projects','Layers')}<b>Work in progress</b>${stripe('Type studies','Active')}${stripe('Mobile checkout','In review')}${stripe('Spring collection','Active')}`);
-    case 'realm':return `${scene('realm')}<div class="covercopy">${row('✧　WORLD 01','◆　1,280')}<div><small>CHAPTER I</small><div class="serif">The Sunlit Vale</div><i>✧　Quests</i></div></div>`;
+    case 'projects':return mini(`${cap('Projects','Layers')}<b>Work in progress</b>${stripe('<span class="project-stamp">T</span> Type studies','Active')}${stripe('<span class="project-stamp">M</span> Mobile checkout','In review')}${stripe('<span class="project-stamp">S</span> Spring collection','Active')}`);
+    case 'realm':return `${scene('realm')}<div class="covercopy">${row('✧　WORLD 01','◆　360 XP')}<div><small>CHAPTER I</small><div class="serif">The Sunlit Vale</div><i>✧　Quests</i></div></div>`;
     case 'estimate':return mini(`${cap('Estimate  /  018','FileText')}<b>Kitchen remodel</b>${row('Base cabinets','$3,360.00')}${row('Countertops','$2,100.00')}${row('Installation','$960.00')}<hr>${row('Total','<strong>$6,420.00</strong>')}`);
     case 'print':return `${vessel('#bb5534')}<div class="covercopy">${row('FORM　/　03',glyph('Plus'))}<span class="serif">Flute</span></div>`;
-    case 'cutting':return `<div class="draft">${row('Cut layout','48 × 96 in')}${sheet(23,15)}${row('12 panels','Sheet 01')}</div>`;
+    case 'cutting':return `<div class="draft">${row('Sheet 01','96 × 48 in')}${sheet(23,15)}${row('12 panels','23 × 15 in each')}</div>`;
     case 'service':return mini(`${cap('Next visit','CalendarDays')}<b>Thu, June 10</b>${row('09:00 AM','Plumbing')}${stripe('Kitchen sink','Confirmed')}<i>View appointment　→</i>`);
     case 'server':return mini(`${cap('Service monitor','Zap')}<b>1 active incident</b>${['API','Storage','Rendering'].map((x,i)=>row(x,spark(i+1))).join('')}`);
     case 'kiosk':return `<div class="material">${materials.slice(0,3).map(([n,x])=>`<div style="background:${x}"><span>${n}</span></div>`).join('')}</div>`;
     case 'checkout':return mini(`${cap('Review order','CreditCard')}<div class="littlebook">F.</div>${row('Studio notebook','$28.00')}<i>Review payment　 →</i>`);
-    case 'account':return mini(`${cap('Preferences','Settings')}<b>Notifications</b>${row('Weekly summary','<span class="sw"></span>')}${row('Product updates','<span class="sw off"></span>')}`);
+    case 'account':return mini(`${cap('Preferences','Settings')}<div class="profile-line"><span>AM</span>Alex Morgan</div><b>Notifications</b>${row('Weekly summary','<span class="sw"></span>')}${row('Product updates','<span class="sw off"></span>')}`);
   }
 }
 function saveBtn(id){
   return `<button class="save" data-save="${id}" aria-pressed="${saves.has(id)}" aria-label="Save ${productIndex[id][0]}">${bookmark(saves.has(id))}</button>`;
 }
-function galleryCards(){
-  const selected=keys.filter(id=>(category==='All'||productIndex[id][1]===category)&&(!savedOnly||saves.has(id)));
+const galleryGroups = ['All', ...new Set(keys.map(id=>productIndex[id][1]))];
+const gallerySelection = () => keys.filter(id=>
+  (category==='All'||productIndex[id][1]===category) && (!savedOnly||saves.has(id))
+);
+
+function galleryCards(selected=gallerySelection()){
   return selected.map(id=>{
     const [name,group,style]=productIndex[id];
-    return `<article class="piece"><a href="#examples/${id}"><div class="poster p-${id}" aria-hidden="true">${poster(id)}</div><div class="piece-caption"><strong>${name}</strong><small>${group} <span>·</span> ${style}</small></div></a>${saveBtn(id)}</article>`;
-  }).join('')||'<div class="no-saves"><h2>No saved examples here</h2><p>Use the bookmark on a design to save it in this browser.</p><button class="fl-btn" data-show-all>Show all examples</button></div>';
+    return `<article class="piece">
+      <a href="#examples/${id}">
+        <div class="poster p-${id}" aria-hidden="true">${poster(id)}</div>
+        <div class="piece-caption">
+          <strong>${name} ${glyph('ArrowUpRight',19)}</strong>
+          <small>${group} <span aria-hidden="true">/</span> <em>${style}</em></small>
+        </div>
+      </a>
+      ${saveBtn(id)}
+    </article>`;
+  }).join('')||`<div class="no-saves">
+    ${bookmark()}<h2>No saved examples${category==='All'?'':' in '+category}</h2>
+    <p>Use the bookmark beside a project to save it in this browser.</p>
+    <button class="fl-btn" data-show-all>Show all examples</button>
+  </div>`;
 }
 function gallery(){
-  return `<section class="gallery-intro"><h1>Interface gallery</h1><p>Explore working designs, try the interactions and copy the code.</p></section>
-  <div class="browse"><div class="categories">${['All',...new Set(keys.map(id=>productIndex[id][1]))].map(k=>`<button data-group="${k}" aria-pressed="${category===k}">${k==='All'?glyph('LayoutGrid',16)+' All':k}</button>`).join('')}</div>
-  <button data-saved aria-pressed="${savedOnly}">${bookmark()} Saved <span>${saves.size}</span></button></div>
-  <div id="pieces" class="pieces">${galleryCards()}</div>`;
+  const groups=galleryGroups.map(k=>`<button data-group="${k}" aria-pressed="${category===k}" aria-controls="pieces">${k==='All'?glyph('LayoutGrid',16)+' All':k}</button>`).join('');
+  return `${intro('Interface gallery','Try 15 working interfaces in six styles. Pick a design and copy the complete HTML, CSS and JavaScript.')}
+    <div class="browse">
+      <div class="categories" role="group" aria-label="Filter by category">${groups}</div>
+      <button data-saved aria-controls="pieces" aria-pressed="${savedOnly}">${bookmark()} Saved <span>${saves.size}</span></button>
+    </div>
+    <div class="gallery-status" role="status"></div>
+    <div id="pieces" class="pieces">${galleryCards()}</div>`;
 }
 function refreshGallery(){
+  const selected=gallerySelection();
   document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(category===b.dataset.group)));
   $('[data-saved]').setAttribute('aria-pressed',String(savedOnly));
   $('[data-saved] span').textContent=saves.size;
-  $('#pieces').innerHTML=galleryCards();
+  $('#pieces').innerHTML=galleryCards(selected);
+  $('.gallery-status').textContent=`${selected.length} ${savedOnly?'saved ':''}example${selected.length===1?'':'s'} shown`;
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');
@@ -89,12 +112,18 @@ document.addEventListener('click',e=>{
   if(id){
     saves.has(id)?saves.delete(id):saves.add(id);
     try{localStorage.setItem('foldline.saves',JSON.stringify([...saves]));}catch{notify('Saved items are available for this session only.');}
-    if($('#pieces')){
+    if($('#pieces')&&savedOnly){
+      const piece=b.closest('.piece');
+      const next=(piece.nextElementSibling||piece.previousElementSibling)?.querySelector('[data-save]').dataset.save;
       refreshGallery();
-      ($('[data-save="'+id+'"]')||$('[data-saved]')).focus({preventScroll:true});
-    }else{b.setAttribute('aria-pressed',String(saves.has(id))); b.innerHTML=bookmark(saves.has(id));}
+      (next?$('[data-save="'+next+'"]'):$('[data-show-all]')).focus();
+    }else{
+      b.setAttribute('aria-pressed',String(saves.has(id)));
+      b.innerHTML=bookmark(saves.has(id));
+      if($('#pieces')) $('[data-saved] span').textContent=saves.size;
+    }
   }
-  if(b.hasAttribute('data-group')){ category=b.dataset.group;refreshGallery(); }
+  if(b.hasAttribute('data-group')&&category!==b.dataset.group){ category=b.dataset.group;refreshGallery(); }
   if(b.hasAttribute('data-saved')){ savedOnly=!savedOnly;refreshGallery(); }
   if(b.hasAttribute('data-show-all')){ savedOnly=false;category='All';refreshGallery();$('[data-group]').focus(); }
 });
