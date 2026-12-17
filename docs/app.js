@@ -4,7 +4,7 @@ const T = window.FoldlineTokens;
 const $ = selector => document.querySelector(selector);
 const escapeText = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const main = $('#main');
-const routes = {foundations:'Foundations',components:'Components',examples:'Examples',studies:'Studies',guide:'Guides'};
+const routes = {examples:'Examples',components:'Components',styles:'Styles',foundations:'Foundations',studies:'Studies',guide:'Guides'};
 let timer;
 function notify(message) {
   clearTimeout(timer);
@@ -25,13 +25,13 @@ function theme(value){
   document.documentElement.dataset.flTheme=value;
   try {localStorage.setItem('foldline.theme',value);}catch{}
 }
-try {if(localStorage.getItem('foldline.theme')==='dark') theme('dark');} catch {}
+try {if(localStorage.getItem('foldline.theme')==='light') theme('light');} catch {}
 const currentTheme=()=>document.documentElement.dataset.flTheme;
 
 function header(route){
   const dark=currentTheme()==='dark';
   $('#bar').innerHTML=`<a class="brand" href="#home"><img src="assets/mark.svg" alt="">Foldline UI</a>
-    <nav id="nav" class="nav" aria-label="Main">${Object.entries(routes).map(([url,name])=>`<a href="#${url}" ${route===url?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
+    <nav id="nav" class="nav" aria-label="Main">${Object.entries(routes).map(([url,name])=>`<a href="#${url}" ${(route==='home'?'examples':route)===url?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
     <div class="tools">
       <button class="cmd" id="find" aria-label="Search">${glyph('Search',17)} <span>Search</span><kbd>⌘ K</kbd></button>
       <a class="fl-btn fl-icon fl-quiet git" href="${repoURL}" aria-label="View GitHub repository" title="GitHub repository">${glyph('CodeXml',22)}</a>
@@ -47,21 +47,6 @@ function header(route){
   };
   $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',String($('#nav').classList.toggle('open')));
 }
-function art(){
-  // A fan of folded blue sheets. Each cross section is a pair of cubic curves.
-  let ribbons='';
-  for(let i=0;i<=40;i++){
-    const p=i/40, x=54+195*p, y=127+122*p, k=88*Math.sin(p*Math.PI);
-    const fill=`hsl(${234+5*p},96%,${46+14*p}%)`;
-    ribbons+=`<path d="M ${x} ${y}
-      C ${x+85} ${y-2} ${x+97} ${y+166-k*.5} ${x+172} ${y+127-k}
-      S ${x+256} ${y-118-k*.46} ${x+337} ${y-118-k*.46}
-      L ${x+337} ${y-41-k*.46}
-      C ${x+267} ${y-40-k*.46} ${x+256} ${y+160-k} ${x+176} ${y+191-k}
-      S ${x+73} ${y+69} ${x} ${y+74} Z" fill="${fill}" stroke="#BBC7FF" stroke-width="1.05" stroke-linejoin="round"/>`;
-  }
-  return `<svg viewBox="-8 -38 660 507" aria-hidden="true"><g transform="rotate(-9 320 230)">${ribbons}</g></svg>`;
-}
 const link=(hash,title)=>`<a class="textlink" href="#${hash}">${title} ${glyph('ArrowRight',16)}</a>`;
 const intro=(title,subtitle,parent='')=>`<div class="intro">${parent?`<a class="back" href="#${parent}">${glyph('ArrowLeft',16)} ${routes[parent]}</a>`:''}<h1>${title}</h1><p>${subtitle}</p></div>`;
 const section=(title,body,extra='')=>`<section class="group"><div class="sectionline"><h2>${title}</h2>${extra}</div>${body}</section>`;
@@ -71,21 +56,7 @@ function grid(items,home=false){
     <a class="tilefoot" href="#components/${c.id}" aria-label="Open ${c.name}"><strong>${c.name}</strong>${glyph('ArrowUpRight',18)}</a>
   </article>`).join('')}</div>`;
 }
-function exampleList(){
-  return `<div class="split">${Object.entries(screens).map(([id,[name,desc,icon]])=>`<a href="#examples/${id}" class="fl-card">
-    <div class="fl-row fl-between">${glyph(icon,24)}${glyph('ArrowUpRight')}</div><br><h3>${name}</h3><p>${desc}</p></a>`).join('')}</div>`;
-}
-function home(){
-  return `<section class="hero"><div>
-    <div class="label"><b>v1.0.0</b> by CocaDeveloper</div>
-    <h1>Foldline UI</h1>
-    <p>A design system for product interfaces. Explore live components, copy the code, and see how complete screens fit together.</p>
-    <div class="fl-row"><a class="fl-btn" href="#components">Browse components ${glyph('ArrowRight',17)}</a><a href="#examples" class="fl-btn fl-secondary">View examples</a></div>
-    </div><div class="art" aria-hidden="true">${art()}</div></section>
-    ${section('Featured components',grid(catalog.slice(0,3),true),link('components','View all '+catalog.length))}
-    ${section('Product examples',exampleList(),link('examples','Open gallery'))}
-    ${section('Learn by comparing',`<p>See how a change to a label, a button or a corner affects the whole interface.</p>`,link('studies','Read 8 studies'))}`;
-}
+function home(){return gallery();}
 function codeBlock(content,language='HTML'){
   return `<div class="code"><div class="fl-row fl-between"><span class="mono" style="color:#bec2cf">${language}</span><button class="fl-btn fl-compact" data-copy>${glyph('Copy',14)} Copy code</button></div><pre tabindex="0"><code>${escapeText(content)}</code></pre></div>`;
 }
@@ -106,16 +77,7 @@ function components(id){
     buttons(['All',...new Set(catalog.map(c=>c.group))],'All','filter')+`<div id="tiles" class="pad">${grid(catalog)}</div>`;
 }
 function examples(id){
-  const info=Object.hasOwn(screens,id)&&screens[id];
-  if(!info) return intro('Product examples','Try four complete flows with sample data. Changes stay in your browser and reset when you leave the example.')+`<div class="pad">${exampleList()}</div>`;
-  return intro(info[0],info[1],'examples')+`<div class="fl-row fl-between sectionline"><div class="fl-row">
-    <button class="fl-btn fl-compact fl-secondary" data-resize="wide" aria-pressed="true">${glyph('Laptop',16)} Wide</button>
-    <button class="fl-btn fl-compact fl-secondary" data-resize="mobile" aria-pressed="false">${glyph('Smartphone',16)} Narrow</button></div>
-    <button class="fl-btn fl-compact fl-quiet" data-reset>${glyph('RotateCcw',15)} Reset</button></div>
-    <div class="frame"><div class="fl-stack screen">${example(id)}</div></div>
-    <p class="fl-help">Interactive sample · No data is submitted or saved.</p>
-    <div class="note">${codeBlock(example(id),'Layout HTML · see examples.js for behavior')}</div>
-    <a class="textlink pad" href="${repoURL}/blob/main/docs/examples.js">View interaction code on GitHub ${glyph('ArrowUpRight')}</a>`;
+  return Object.hasOwn(productIndex,id)?studio(id):gallery();
 }
 function ratio(a,b){
   const luminance=hex=>hex.slice(1).match(/../g).reduce((sum,part,i)=>{
@@ -192,12 +154,13 @@ function guides(){
 function render(){
   const [route,id]=location.hash.slice(1).split('/');
   const active=Object.hasOwn(routes,route)?route:'home';
-  document.title=(routes[active]?routes[active]+' · ':'')+'Foldline UI — CocaDeveloper';
+  document.title=(active==='examples'&&Object.hasOwn(productIndex,id)?productIndex[id][0]+' · ':routes[active]?routes[active]+' · ':'')+'Foldline UI — CocaDeveloper';
   header(active);
   main.className='wrap';
-  main.innerHTML=({home,components,examples,foundations,studies:studiesPage,guide:guides})[active](id);
+  main.innerHTML=({home,components,examples,styles:styleLab,foundations,studies:studiesPage,guide:guides})[active](id);
   if(active==='foundations')setupLab();
-  if(active==='examples'&&Object.hasOwn(screens,id)) runExample(id);
+  if(active==='examples'&&Object.hasOwn(productIndex,id)) startStudio(id);
+  if(active==='styles') setupStyles();
   if(id==='button'&&active==='components')$('.stage button').onclick=()=>notify('New project selected');
   if(id==='button-group'&&active==='components')$('.stage').onclick=e=>{if(e.target.closest('button'))notify(e.target.textContent.trim()+' selected');};
   if(id==='validation'&&active==='components')$('.stage input').oninput=e=>{
@@ -216,7 +179,7 @@ function searchResults(){
   const items=[
     ...Object.entries(routes).map(([url,name])=>[url,name,'Section']),
     ...catalog.map(c=>['components/'+c.id,c.name,c.group,c.usage]),
-    ...Object.entries(screens).map(([id,[name]])=>['examples/'+id,name,'Example']),
+    ...keys.map(id=>['examples/'+id,productIndex[id][0],'Example',productIndex[id].slice(1,4).join(' ')]),
     ['foundations','Contrast lab','Color'],['guide','Review checklist','Guide'],['guide','Codex brief','Guide']
   ];
   $('#matches').innerHTML=items.filter(item=>item.join(' ').toLowerCase().includes(term))
@@ -238,6 +201,7 @@ document.addEventListener('click',e=>{
     if(a.closest('#matches'))$('#search').close();
     if($('#nav').classList.contains('open'))$('#menu').click();
     if(a.hash==='#main'){e.preventDefault();main.focus();}
+    if(a.hash==='#home'||(a.closest('#nav')&&a.hash==='#examples')){category='All';savedOnly=false;if($('#pieces'))refreshGallery();}
     if(a.hash===location.hash&&a.origin===location.origin){window.scrollTo(0,0);main.focus();}
   }
   const b=e.target.closest('button');

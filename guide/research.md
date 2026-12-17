@@ -32,3 +32,31 @@ The original design study examined a dark mobile landing page, a light desktop v
 ## Standards and limitations
 
 The [WCAG 2.2 quick reference](https://www.w3.org/WAI/WCAG22/quickref/) informs our checks for contrast, keyboard access, reflow, labeling and visible focus. The [tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) informs the keyboard contract. Passing a pair of color tokens or a browser test does not certify the full product. No user study, conversion result or endorsement is claimed.
+
+## Gallery expansion · 1.1
+
+The original study concentrated on individual controls. This pass asks how the same system supports a public website, a dense workspace and a media experience. These are design interpretations for a fictional product suite. Their effects on task success still need user testing.
+
+| Source | Decision in the working examples | What to challenge |
+| --- | --- | --- |
+| [Cooper Hewitt · Swiss Style](https://www.cooperhewitt.org/2018/08/05/aharmonyofcontrasts/) | The Swiss grid recipe sets an asymmetric photograph opposite tightly aligned sans-serif text. | Check whether a longer destination still fits at 320 px. |
+| [MoMA · The New Typography](https://www.moma.org/calendar/exhibitions/1013) | Keep one reading order across different image placements. Explore how moving the photograph changes the point of entry. | Switch between Editorial and Swiss grid. Find price and action in each. |
+| [Fluent 2 · Layout](https://fluent2.microsoft.design/layout) | Use close spacing for a label and its control. Leave larger gaps between projects, product areas and checkout stages. | Remove the separators temporarily. Can you still identify the groups? |
+| [Atlassian · Elevation](https://atlassian.design/foundations/elevation/) | Use different surface tones in dark mode for the canvas, controls and preview. Save strong shadows for floating cards. | Inspect a dark display at low brightness. |
+| [Apple · Material legibility](https://developer.apple.com/videos/play/wwdc2025/219/?time=631) | The dark glass recipe keeps a high-opacity backing even when blur is unavailable. The media example darkens the lower edge of the artwork. | Test white imagery and disable backdrop blur. This CSS recipe is a visual experiment, independent of native platform APIs. |
+| [Linear · UI refresh](https://linear.app/changelog/2026-03-12-ui-refresh) | Keep narrow view, reset, bookmark and source access in predictable positions across the studio. | Switch from the cabinet planner to the service monitor using search. |
+| [USWDS · Data visualizations](https://designsystem.digital.gov/components/data-visualizations/) and [Carbon · Dashboards](https://www.carbondesignsystem.com/building-blocks/data-visualization/dashboards) | Put the revenue total first. The full table, trend and daily values derive from the same weekly records. | Compare the peak on the chart with the highest row. |
+| [Android TV · UI design](https://developer.android.com/design/ui/tv) | Group the selected episode with a large still and a separate action. Keep any saved episode visible while another is inspected. | Navigate only by keyboard. This is a web pattern, untested on a TV remote. |
+| [Apple · Designing for games](https://developer.apple.com/design/human-interface-guidelines/designing-for-games) | Quest selection and tracking are separate. Tapping, clicking and keyboard activation all use native buttons. | Select a second quest without changing which one is tracked. |
+| [Neobrutalism · Design traits](https://neobrutalism.com/docs) | The most expressive style uses a solid offset shadow, heavy outline and yellow action. | Check how those edges compete with dense data. Prefer this treatment for short, isolated decisions. |
+
+### Which direction to choose
+
+Use the [Style lab](https://cocadeveloper.github.io/foldline-ui/#styles) with one fixed task. Compare the same photo, itinerary, duration and price in each treatment. Use the save button as a test of state continuity.
+
+- **Quiet minimal** works for a focused decision. Give the secondary details enough contrast.
+- **Editorial** suits a catalog with strong photos. Keep the task text independent of the image.
+- **Swiss grid** makes labels easy to line up. Remove all caps from long passages.
+- **Dark glass** can retain the scene behind an overlay. Test contrast on the brightest possible background.
+- **Soft color** can group related settings. Preserve a clear difference between decoration and selected state.
+- **Neo-brutalist** can make a single action prominent. Limit heavy borders on multi-row screens.

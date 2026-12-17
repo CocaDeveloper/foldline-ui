@@ -62,3 +62,23 @@ test('build reproduces the committed CSS and browser tokens',()=>{
   const css=read(outputs[0]);
   for(const key of (css+read('docs/gallery.css')).matchAll(/var\((--fl-[\w-]+)/g))assert.ok(css.includes(key[1]+':'),key[1]);
 });
+
+test('gallery links, illustrations and six style presets are self-contained',()=>{
+  const scope={window:ctx.window,Icons:ctx.Icons,document:{addEventListener(){}}};
+  for(const name of ['catalog','examples','objects','showcase','studio','styles']) runInNewContext(read('docs/'+name+'.js'),scope);
+  const {demos,looks}=runInNewContext('({demos:keys.map(k=>[k,poster(k),layout(k)]),looks:directions})',scope);
+  assert.equal(demos.length,15);
+  assert.equal(looks.length,6);
+  for(const [id,poster,screen] of demos){
+    assert.ok(poster&&screen,id);
+    assert.doesNotMatch(poster+screen,/undefined|NaN|\[object Object\]/);
+    for(const [,image] of (poster+screen).matchAll(/src="(assets\/[^"]+)"/g)){
+      assert.ok(existsSync('docs/'+image),image);
+    }
+  }
+  for(const [name,,id,,,ink,action,on] of looks){
+    assert.ok(demos.some(([k])=>k===id),name);
+    assert.match(ink,/^#[a-f0-9]{6}$/i);
+    assert.ok(ratio(action,on)>=4.5,name);
+  }
+});

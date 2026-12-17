@@ -49,7 +49,8 @@ function runExample(name) {
       const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
       const rows = amounts.map((v,i) => `<tr><td>${days[i]}</td><td class="fl-amount">${cash(v)}</td></tr>`).join('');
       el('report').innerHTML = `<div class="number">${cash(amounts.reduce((a,b)=>a+b))}</div>
-      <div class="bars" aria-hidden="true">${amounts.map((v,i)=>`<div><small>$${v}</small><i style="height:${v/5}px"></i>${days[i]}</div>`).join('')}</div>
+      <div class="change">${el('period').selectedIndex?'Previous full week':'Up 37.4% from last week'}</div>
+      ${chart(amounts)}${daysLine}
       <details class="fl-details"><summary>Daily revenue</summary><table class="fl-table"><thead><tr><th>Day</th><th class="fl-amount">Revenue</th></tr></thead><tbody>${rows}</tbody></table></details>`;
     };
     el('period').onchange=draw;

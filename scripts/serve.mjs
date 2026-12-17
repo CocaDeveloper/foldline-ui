@@ -4,7 +4,7 @@ import {resolve, extname, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = fileURLToPath(new URL('../docs/',import.meta.url));
-const types = {'.css':'text/css','.js':'text/javascript','.html':'text/html','.svg':'image/svg+xml','.woff':'font/woff','.txt':'text/plain'};
+const types = {'.css':'text/css','.js':'text/javascript','.html':'text/html','.svg':'image/svg+xml','.webp':'image/webp','.woff':'font/woff','.txt':'text/plain'};
 const port = Number(process.env.PORT || 4173);
 createServer(async(req,res)=>{
   try {

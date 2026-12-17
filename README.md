@@ -4,7 +4,7 @@
 
 A design system for building and reviewing product interfaces. Start with a live example, inspect the HTML, and change a single design decision at a time.
 
-**[Open the live site](https://cocadeveloper.github.io/foldline-ui/)** · [Components](https://cocadeveloper.github.io/foldline-ui/#components) · [Foundations](https://cocadeveloper.github.io/foldline-ui/#foundations) · [Before & after](https://cocadeveloper.github.io/foldline-ui/#studies) · [Download source ZIP](https://github.com/CocaDeveloper/foldline-ui/archive/refs/heads/main.zip)
+**[Open the live gallery](https://cocadeveloper.github.io/foldline-ui/)** · [Style lab](https://cocadeveloper.github.io/foldline-ui/#styles) · [Components](https://cocadeveloper.github.io/foldline-ui/#components) · [Foundations](https://cocadeveloper.github.io/foldline-ui/#foundations) · [Before & after](https://cocadeveloper.github.io/foldline-ui/#studies) · [Download source ZIP](https://github.com/CocaDeveloper/foldline-ui/archive/refs/heads/main.zip)
 
 ## Explore the system
 
@@ -12,21 +12,36 @@ A design system for building and reviewing product interfaces. Start with a live
 | --- | --- |
 | [30 components](docs/catalog.js) | Copy a snippet, read the usage note and exercise its interaction check. |
 | [Light and dark themes](src/tokens.json) | Switch the theme, copy a color role or test a custom foreground and background. |
-| [Product flows](docs/examples.js) | Resize each screen, change a value and inspect the resulting UI. |
+| [15 product examples](https://cocadeveloper.github.io/foldline-ui/#examples) | Resize each screen, change a value and inspect the resulting UI. |
 | [Design studies](https://cocadeveloper.github.io/foldline-ui/#studies) | Compare labels, corners, hierarchy, evidence, actions, grouping, navigation and contrast. |
 | [Design handbook](guide/design.md) | Choose type, spacing, content, forms and feedback for a new flow. |
 | [Research notes](guide/research.md) | Trace each decision to a reference and see how it was adapted. |
 | [Review protocol](guide/quality.md) | Reproduce failures and record evidence across tasks, states, widths and themes. |
 | [Codex workflow](.agents/skills/foldline-ui/SKILL.md) | Review a UI, plan the smallest useful revision and validate it. |
 
-## Try a real task
+## Pick a project
+
+Open a card, try **Narrow** to inspect a smaller screen, then expand **View code** for the starting markup. Bookmark examples with the ribbon icon. **Saved** filters the current category. Use **Styles** to compare six treatments and copy a complete HTML and CSS recipe.
+
+| Product area | Live examples | What to try |
+| --- | --- | --- |
+| Interiors | [Showroom](https://cocadeveloper.github.io/foldline-ui/#examples/showroom) · [Kiosk](https://cocadeveloper.github.io/foldline-ui/#examples/kiosk) | Compare two finishes and review the selection. |
+| Planning | [Kitchen](https://cocadeveloper.github.io/foldline-ui/#examples/kitchen) · [Sheet layout](https://cocadeveloper.github.io/foldline-ui/#examples/cutting) | Change a cabinet count. Rotate the stock layout and compare yield. |
+| Operations | [Estimate](https://cocadeveloper.github.io/foldline-ui/#examples/estimate) · [Service monitor](https://cocadeveloper.github.io/foldline-ui/#examples/server) | Change scope, verify the deposit or inspect degraded services. |
+| Appointments | [Trail booking](https://cocadeveloper.github.io/foldline-ui/#examples/trail) · [Service visit](https://cocadeveloper.github.io/foldline-ui/#examples/service) | Choose a group size, service or time. |
+| Entertainment | [Series](https://cocadeveloper.github.io/foldline-ui/#examples/film) · [Quest journal](https://cocadeveloper.github.io/foldline-ui/#examples/realm) | Compare a multi-item watchlist with a single tracked quest. |
+| Physical products | [Print shop](https://cocadeveloper.github.io/foldline-ui/#examples/print) | Change a vase's size and color, then add it to a demo bag. |
+
+The cabinet drawing is a conceptual elevation. The sheet grid ignores kerf, grain and trim. Neither is a fabrication plan. All amounts and appointments are invented for the interface.
+
+## Other workflows
 
 - [Revenue overview](https://cocadeveloper.github.io/foldline-ui/#examples/overview) — switch periods and open the daily values behind the chart.
 - [Project board](https://cocadeveloper.github.io/foldline-ui/#examples/projects) — filter the list, search for a missing project and create a new one.
 - [Order review](https://cocadeveloper.github.io/foldline-ui/#examples/checkout) — adjust shipping and quantity, then inspect the total before confirmation.
 - [Account settings](https://cocadeveloper.github.io/foldline-ui/#examples/account) — trigger validation and navigate tabs with the keyboard.
 
-All example data is fictional. No sample action sends email, charges a payment method or uploads a file. Only the theme preference persists. Use Ctrl+K or ⌘K for search.
+All example data is fictional. No sample action sends email, charges a payment method or uploads a file. Only the theme preference and gallery bookmarks persist when local storage is available. Use Ctrl+K or ⌘K for search.
 
 ## Run locally
 
@@ -64,7 +79,8 @@ npm test
 ```
 
 - Edit `src/tokens.json` and `src/components.css`. The build produces `docs/foldline.css` and `docs/tokens.js`.
-- Change the reusable behavior in `docs/foldline.js`, catalog entries in `docs/catalog.js` and screen behavior in `docs/examples.js`.
+- Change the reusable behavior in `docs/foldline.js`, catalog entries in `docs/catalog.js` and the four original flows in `docs/examples.js`.
+- The gallery index and thumbnails live in `docs/showcase.js`. Edit `docs/studio.js` for new flows, `docs/objects.js` for dimensioned illustrations and `docs/styles.js` for the style lab.
 - Keep the site shell and routing in `docs/app.js`. Gallery-only styles live in `docs/gallery.css`.
 - GitHub Pages serves `main /docs`. Check in generated outputs alongside source changes.
 - Read [Contributing](CONTRIBUTING.md) for browser tests and [Changelog](CHANGELOG.md) for release scope.

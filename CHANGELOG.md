@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- Replaced the introductory illustration on the homepage with a dark-first visual gallery. Light mode remains available.
+- Added filters, local bookmarks and eleven new product examples. The original four routes remain available.
+- Added six live CSS styles, a revenue curve with an equivalent data table, local scene images and interactive SVG drawings.
+- Expanded browser coverage to the full gallery and added research notes and implementation advice.
+
 ## 1.0.0
 
 First public edition by CocaDeveloper.
